@@ -6,7 +6,7 @@
   --brand-primary: #eb2427;
   --brand-primary-dark: #b9181b;
   --brand-primary-soft: #f8dfe1;
-  --brand-red: #ff3b2e;
+  --brand-red: #ff0006;
   --brand-blue: #1f5ae7;
   --brand-purple: #9b50d4;
   --brand-olive: #a8b0a3;
@@ -128,6 +128,12 @@ body {
   h3,
   .font-ivy-ora {
     letter-spacing: normal;
+  }
+
+  /* Degular paragraphs are set Extralight (200) across the site. Ivy Ora
+     paragraphs keep their own weight; font-* utilities still override. */
+  p:not(.font-ivy-ora) {
+    font-weight: 200;
   }
 }
 

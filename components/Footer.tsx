@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import SamePageLink from "@/components/SamePageLink";
 import { PROJECTS } from "@/lib/projects";
 import {
   AUTHOR_NAME,
@@ -103,9 +104,9 @@ export default async function Footer() {
               <ul className="space-y-2.5 text-[0.95rem]">
                 {pageLinks.map((item) => (
                   <li key={item.label}>
-                    <Link href={item.href} className={linkClass}>
+                    <SamePageLink href={item.href} className={linkClass}>
                       {item.label}
-                    </Link>
+                    </SamePageLink>
                   </li>
                 ))}
               </ul>

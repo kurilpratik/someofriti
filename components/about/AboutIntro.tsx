@@ -2,8 +2,9 @@ import Image from "next/image";
 
 /**
  * Star placements over the portrait, as percentages of the 1561×692 frame.
- * Each box is the full icon.png canvas (the star fills ~90% of it), so `left`
- * and `top` are the box's corner, not the star's tip. Tweak these to nudge.
+ * Each box is the star's slot; red-star.svg is padded 5% inside it so the
+ * star fills ~90% of the box, as the placements were tuned for. `left` and
+ * `top` are the box's corner, not the star's tip. Tweak these to nudge.
  * `spin` is the hover turn — neighbours go opposite ways so they read as a
  * group rather than one rigid pattern.
  */
@@ -46,36 +47,41 @@ export default function AboutIntro() {
           <div>
             <p>
               I’m a designer working across identity, systems, and brand
-              storytelling. My work sits between structure and instinct; where
-              clarity matters, details are intentional, and things are built to
-              last, at least until they stop making sense or need a little
-              makeover.
+              storytelling. My work sits somewhere between structure and
+              instinct — where clarity matters, details are intentional, and
+              things are built to last, at least until they stop making sense
+              or need a little makeover.
             </p>
             <p>
-              I come from the belief that nothing lasts forever{" "}
+              I come from the belief that nothing lasts forever (
               <span className="font-ivy-ora font-light italic">
-                (a philosophy honours degree will do that to you)
+                a philosophy honours degree will do that to you
               </span>
-              , and that design and language are constantly evolving. What
+              ), and that design and language are constantly evolving. What
               should remain steady are purpose, values, and intent — the things
               a brand stands on long before the visuals show up.
             </p>
             <p>
-              Over the years, my practice has grown across luxury, hospitality,
-              FMCG, culture, technology, and the arts. My approach isn’t only
-              outward or visual; it begins inward, with thought and clarity. I
-              focus strongly on systems — building solid roots first,
-              understanding what needs to hold, and then shaping a visual
-              language that works naturally and consistently across contexts.
+              I almost always begin with structure, but I believe thought needs
+              to remain fluid. Structure helps establish what a brand needs to
+              be; fluidity allows us to explore what it could become. It is
+              this interplay between logic, intuition, and experimentation that
+              gives an identity its own character.
             </p>
           </div>
 
           <div className="flex flex-col">
             <p>
-              Outside of work, I’m an absolute lover of hot, warm, wholesome
-              soups and boxing. I like to think that sensibility finds its way
-              into the work too! considered, comforting, wholesome yet really
-              comes out with a <strong className="font-semibold">pow!</strong>
+              Over the years, my practice has grown across luxury, hospitality,
+              FMCG, culture, technology, and the arts. I’m particularly drawn to
+              projects that require me to make sense of complexity, give form
+              to an abstract thought, or build something from the ground up.
+            </p>
+            <p>
+              Outside of work, I’m an absolute lover of warm, wholesome soups
+              and boxing. I like to think both find their way into my work —
+              something considered, something with substance, and
+              occasionally, something with a little pow!
             </p>
 
             {/*
@@ -85,7 +91,7 @@ export default function AboutIntro() {
               the photo's bottom edge. The wordmark sits over the bottom-right
               corner, and the frame runs past the container to the screen edge.
             */}
-            <div className="bleed-right mt-10 w-auto lg:mt-auto lg:pt-14">
+            <div className="bleed-right mt-10 w-auto lg:-mt-8">
               <div className="group relative aspect-[1561/692] w-full overflow-hidden">
                 <Image
                   src="/images/about-raw.jpg"
@@ -111,12 +117,12 @@ export default function AboutIntro() {
                     }}
                   >
                     <Image
-                      src="/images/logo/icon.png"
+                      src="/images/logo/red-star.svg"
                       alt=""
-                      width={499}
-                      height={499}
-                      sizes="(max-width: 1024px) 30vw, 12vw"
-                      className={`block h-auto w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${star.spin}`}
+                      width={76}
+                      height={76}
+                      unoptimized
+                      className={`block h-auto w-full p-[5%] transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${star.spin}`}
                     />
                   </span>
                 ))}

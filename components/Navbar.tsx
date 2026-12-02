@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import NavHeightSync from "@/components/NavHeightSync";
+import { handleSamePageClick } from "@/components/SamePageLink";
 
 const navItems = [
   { label: "Projects", href: "/#projects" },
@@ -14,30 +15,6 @@ const navItems = [
 ];
 
 const MENU_ID = "mobile-nav-menu";
-
-function handleSmoothAnchorClick(
-  event: React.MouseEvent<HTMLAnchorElement>,
-  href: string,
-) {
-  // Smooth-scroll only when the link points at a section on the page we're
-  // already on (e.g. `/about#services` while on /about); anything else is a
-  // normal navigation.
-  const hashIndex = href.indexOf("#");
-
-  if (hashIndex === -1) return;
-
-  const path = href.slice(0, hashIndex);
-
-  if (path && path !== window.location.pathname) return;
-
-  const target = document.getElementById(href.slice(hashIndex + 1));
-
-  if (!target) return;
-
-  event.preventDefault();
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.history.pushState(null, "", href);
-}
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -119,7 +96,7 @@ export default function Navbar() {
             <li key={item.label}>
               <Link
                 href={item.href}
-                onClick={(event) => handleSmoothAnchorClick(event, item.href)}
+                onClick={(event) => handleSamePageClick(event, item.href)}
                 className="inline-block transition-opacity duration-200 hover:opacity-100"
               >
                 {item.label}
@@ -173,7 +150,7 @@ export default function Navbar() {
               <Link
                 href={item.href}
                 onClick={(event) => {
-                  handleSmoothAnchorClick(event, item.href);
+                  handleSamePageClick(event, item.href);
                   setIsMenuOpen(false);
                 }}
                 className="inline-block transition-opacity duration-200 hover:opacity-100"

@@ -101,7 +101,7 @@ export const PALETTES: Palette[] = [
     squares: "#1f5ae7",
     accent: "#9b50d4",
     dots: "#a8b0a3",
-    burst: "#ff3b2e",
+    burst: "#ff0006",
     text: "#f6f1ea",
   },
   {
@@ -109,7 +109,7 @@ export const PALETTES: Palette[] = [
     background: "#f6f1ea",
     squares: "#111111",
     accent: "#eb2427",
-    dots: "#ff3b2e",
+    dots: "#ff0006",
     burst: "#1f5ae7",
     text: "#f6f1ea",
   },
