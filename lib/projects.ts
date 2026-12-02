@@ -191,7 +191,7 @@ export const PROJECTS: ProjectSummary[] = [
     workTypes: ["Branding", "Identity", "print"],
     cover: {
       type: "image",
-      src: "/images/projects/madstar/madstar-hero.webp",
+      src: "/images/projects/madstar/madstar-hero.jpg",
       alt: "MadStarBase wordmark beside the DJ duo on a basketball court, ringed by UFOs and rainbow trails",
       position: "50% 50%",
       // A wide banner: phones show it at its own shape, uncropped.
