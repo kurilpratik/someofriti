@@ -30,7 +30,7 @@ export default function RegaliumPage() {
         <p>
           Luxury has always had a place in India. Regalium is about giving it a
           new address. <br />
-          <br /> Set in the heart of Bengaluru, Regalium is an ambitious
+          <br /> Set in the heart of Bangalore, Regalium is an ambitious
           mixed-use destination by the Machani Group, bringing together luxury,
           culture, hospitality and innovation under one roof. The idea was to
           create something distinctly Indian in its origins, yet entirely
@@ -291,7 +291,7 @@ export default function RegaliumPage() {
             >
               <Image
                 src="/images/projects/regalium/Asset 16@4x.webp"
-                alt="Regalium Bengaluru slide — Koramangala and the CBD’s elite residents"
+                alt="Regalium Bangalore slide — Koramangala and the CBD’s elite residents"
                 width={1181}
                 height={665}
                 sizes="(min-width: 1024px) 47vw, 100vw"
@@ -304,7 +304,7 @@ export default function RegaliumPage() {
             >
               <Image
                 src="/images/projects/regalium/Asset 17@4x.webp"
-                alt="Regalium Bengaluru slide — “As India’s luxury landscape continues to evolve, Regalium offers a glimpse into the future of urban living”"
+                alt="Regalium Bangalore slide — “As India’s luxury landscape continues to evolve, Regalium offers a glimpse into the future of urban living”"
                 width={1181}
                 height={664}
                 sizes="(min-width: 1024px) 47vw, 100vw"

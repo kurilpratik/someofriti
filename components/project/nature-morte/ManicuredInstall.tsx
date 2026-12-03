@@ -93,6 +93,19 @@ export default function ManicuredInstall() {
             </li>
           ))}
         </ul>
+
+        <Reveal>
+          {/* Breaks fixed from sm up so it reads as the deck's two lines (phones wrap
+              freely); the size is tied to the viewport so neither line outgrows the container. */}
+          <p className="font-ivy-ora mt-24 flex flex-col items-center text-center text-[clamp(1rem,3vw,2.75rem)] leading-[1.1] font-light tracking-[-0.019em] text-white italic sm:mt-36 lg:mt-48">
+            <span className="block sm:whitespace-nowrap">
+              The system allowed each element to have a presence
+            </span>{" "}
+            <span className="block sm:whitespace-nowrap">
+              while remaining secondary to the sculptures themselves.
+            </span>
+          </p>
+        </Reveal>
       </div>
     </section>
   );

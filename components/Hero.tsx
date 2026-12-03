@@ -25,7 +25,7 @@ export default function Hero() {
           I&apos;m a designer working across identity,
           <br className="hidden sm:block" /> systems, and brand storytelling. My
           work sits between
-          <br className="hidden sm:block" /> structure and instinct
+          <br className="hidden sm:block" /> structure and instinct.
         </h1>
 
         <nav
@@ -39,7 +39,7 @@ export default function Hero() {
             <svg
               viewBox="0 0 240 76"
               aria-hidden="true"
-              className="text-brand-red pointer-events-none absolute inset-0 size-full overflow-visible opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-active:opacity-100 group-focus-visible:opacity-100"
+              className="text-brand-red pointer-events-none absolute inset-0 size-full overflow-visible opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
@@ -66,7 +66,7 @@ export default function Hero() {
             <svg
               viewBox="0 0 240 76"
               aria-hidden="true"
-              className="text-brand-red pointer-events-none absolute inset-0 size-full overflow-visible opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-active:opacity-100 group-focus-visible:opacity-100"
+              className="text-brand-red pointer-events-none absolute inset-0 size-full overflow-visible opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
