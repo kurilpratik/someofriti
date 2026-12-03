@@ -82,7 +82,19 @@ export default function PatternCanvas({
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let clock = 0;
+    let last = performance.now();
+    let frame = 0;
 
+    const draw = () => {
+      const s = settingsRef.current;
+      const shown = fontReadyRef.current ? s : { ...s, text: { ...s.text, enabled: false } };
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderPattern(ctx, width, height, clock, shown, fontsRef.current);
+    };
+
+    // Resizing clears the canvas after this frame's draw, so redraw right away
+    // or an animated resize (e.g. the mobile sheet opening) flashes blank.
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
@@ -90,24 +102,18 @@ export default function PatternCanvas({
       height = rect.height;
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
+      draw();
     };
 
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
 
-    let clock = 0;
-    let last = performance.now();
-    let frame = 0;
-
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const s = settingsRef.current;
-      if (!pausedRef.current) clock += dt * s.speed;
-      const shown = fontReadyRef.current ? s : { ...s, text: { ...s.text, enabled: false } };
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      renderPattern(ctx, width, height, clock, shown, fontsRef.current);
+      if (!pausedRef.current) clock += dt * settingsRef.current.speed;
+      draw();
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
