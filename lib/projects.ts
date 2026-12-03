@@ -221,6 +221,27 @@ export const PROJECTS: ProjectSummary[] = [
       mobile: { aspect: "2563/962" },
     },
   },
+  {
+    slug: "qomix",
+    title: "Qomix",
+    alt: "Qomix — Good Science, Bad Poetry comic cover",
+    src: "/images/projects/qomix/11.webp",
+    client: "Qomix",
+    year: 2023,
+    workTypes: [
+      "Editorial Design",
+      "Illustration System",
+      "Social Campaigns",
+    ],
+    cover: {
+      type: "image",
+      src: "/images/projects/qomix/qomix-hero.webp",
+      alt: "Qomix wordmark and the line “Knowledge Beyond Curriculum” beside a fan of comic covers and pages",
+      position: "50% 50%",
+      // A wide banner: phones show it at its own shape, uncropped.
+      mobile: { aspect: "5329/1996" },
+    },
+  },
 ];
 
 export function getProject(slug: string) {
