@@ -274,6 +274,24 @@ export const PROJECTS: ProjectSummary[] = [
       mobile: { aspect: "2048/764" },
     },
   },
+  {
+    slug: "pooof",
+    title: "Pooof",
+    alt: "POOOF! Sea Salt and Kaffir Lime kettle chips pack, covered in hand-drawn characters",
+    src: "/images/projects/pooof/3.webp",
+    client: "Pooof",
+    year: 2015,
+    workTypes: ["Identity", "Packaging"],
+    cover: {
+      type: "image",
+      src: "/images/projects/pooof/poof-hero.webp",
+      alt: "Doodle sketches in progress on the desk beside the finished POOOF! Sea Salt and Kaffir Lime pack on yellow",
+      position: "50% 50%",
+      // Shown whole at every width: the banner takes the image's own shape.
+      aspect: "5347/1996",
+      mobile: { aspect: "5347/1996" },
+    },
+  },
 ];
 
 export function getProject(slug: string) {
