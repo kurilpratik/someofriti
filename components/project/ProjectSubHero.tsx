@@ -29,6 +29,15 @@ function Detail({
   );
 }
 
+/** Set lines, each kept whole: one per row, never wrapped further. */
+function Lines({ lines }: { lines: string[] }) {
+  return lines.map((line) => (
+    <span key={line} className="block whitespace-nowrap">
+      {line}
+    </span>
+  ));
+}
+
 /**
  * Shared by every project page: client / work type / year, then the full-bleed
  * cover. Pass the project from `lib/projects.ts`.
@@ -38,7 +47,7 @@ export default function ProjectSubHero({
 }: {
   project: ProjectSummary;
 }) {
-  const { title, client, year, workTypes, cover } = project;
+  const { title, client, year, workTypes, cover, subHeroLines } = project;
   const media = cover ?? {
     type: "image" as const,
     src: project.src,
@@ -47,6 +56,7 @@ export default function ProjectSubHero({
   const position = ("position" in media && media.position) || "50% 50%";
   const mobile: ProjectCoverMobile | undefined =
     "mobile" in media ? media.mobile : undefined;
+  const aspect = ("aspect" in media && media.aspect) || "10/3";
 
   return (
     <section className="text-brand-ivory bg-black">
@@ -58,12 +68,20 @@ export default function ProjectSubHero({
         <dl className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-[30%_minmax(0,1fr)_auto] sm:gap-x-10">
           {client && (
             <Detail label="Client" className="sm:col-start-1">
-              {client}
+              {subHeroLines?.client ? (
+                <Lines lines={subHeroLines.client} />
+              ) : (
+                client
+              )}
             </Detail>
           )}
           {workTypes && workTypes.length > 0 && (
             <Detail label="Work type" className="sm:col-start-2">
-              {workTypes.join(", ")}
+              {subHeroLines?.workType ? (
+                <Lines lines={subHeroLines.workType} />
+              ) : (
+                workTypes.join(", ")
+              )}
             </Detail>
           )}
           {year && (
@@ -81,10 +99,11 @@ export default function ProjectSubHero({
           and position (`cover.mobile`); the media below reads them back.
           It sinks as it scrolls away, so the intro slides up over it. */}
       <CoverScrollAway
-        className="relative aspect-(--cover-aspect) w-full overflow-hidden sm:aspect-[10/3]"
+        className="relative aspect-(--cover-aspect-mobile) w-full overflow-hidden sm:aspect-(--cover-aspect)"
         style={
           {
-            "--cover-aspect": mobile?.aspect ?? "3/2",
+            "--cover-aspect": aspect,
+            "--cover-aspect-mobile": mobile?.aspect ?? "3/2",
             "--cover-pos": position,
             "--cover-pos-mobile": mobile?.position ?? position,
           } as React.CSSProperties

@@ -34,6 +34,8 @@ export type ProjectCover =
       src: string;
       alt: string;
       position?: string;
+      /** The banner's width/height from `sm` up (default "10/3"). */
+      aspect?: string;
       mobile?: ProjectCoverMobile;
     }
   | {
@@ -42,6 +44,8 @@ export type ProjectCover =
       poster?: string;
       alt: string;
       position?: string;
+      /** The banner's width/height from `sm` up (default "10/3"). */
+      aspect?: string;
       mobile?: ProjectCoverMobile;
       /**
        * Play the cover with its audio. Browsers only allow that once the viewer
@@ -68,6 +72,11 @@ export type ProjectSummary = {
   /** Year the work was done. */
   year?: number | string;
   workTypes?: string[];
+  /**
+   * Exact line breaks for the sub-hero, one string per line, when the natural
+   * wrap doesn't match the design. Leave out to let the text wrap on its own.
+   */
+  subHeroLines?: { client?: string[]; workType?: string[] };
   /** Full-bleed cover under the sub-hero. Falls back to the glance image. */
   cover?: ProjectCover;
 };
@@ -240,6 +249,29 @@ export const PROJECTS: ProjectSummary[] = [
       position: "50% 50%",
       // A wide banner: phones show it at its own shape, uncropped.
       mobile: { aspect: "5329/1996" },
+    },
+  },
+  {
+    slug: "ms-kumars",
+    title: "Ms. Kumar’s Farm Shop",
+    alt: "Ms. Kumar’s Star Fruit Pickle jar among tomatoes on a red set",
+    src: "/images/projects/Kumars/1.webp",
+    client: "Ms. Kumar’s Farm Shop",
+    year: "2024-25",
+    workTypes: ["Branding", "Identity", "Packaging"],
+    subHeroLines: {
+      client: ["Ms. Kumar’s", "Farm Shop"],
+      workType: ["Branding, Identity,", "Packaging"],
+    },
+    cover: {
+      type: "video",
+      src: "/images/projects/Kumars/kumars-hero.mp4",
+      poster: "/images/projects/Kumars/1.webp",
+      alt: "Ms. Kumar’s Farm Shop — hand-drawn ingredient medallions for Star Fruit Pickle, Wheat and Risotto mix on a red label",
+      position: "50% 50%",
+      // Shown whole at every width: the banner takes the video's own shape.
+      aspect: "2048/764",
+      mobile: { aspect: "2048/764" },
     },
   },
 ];
