@@ -27,47 +27,17 @@ type Shot = { src: string; alt: string; width: number; height: number };
 /** The part of an image to show, in its own pixels. */
 type Crop = { x: number; y: number; width: number; height: number };
 
-const POST = { width: 2946, height: 3465 };
 const SLIDE = { width: 6240, height: 3510 };
 
-/** The social grid, three to a row with no gutters, left to right. */
-const TILES: (Shot & { crop?: Crop })[] = [
-  {
-    src: `${DIR}/3.webp`,
-    alt: "Ms. Kumar’s post — the Star Fruit Pickle jar framed in coral pink",
-    ...POST,
-  },
-  {
-    src: `${DIR}/4.webp`,
-    alt: "Ms. Kumar’s post — “Our ingredient list: sunshine, soil, seeds, and stubborn love” in white on red",
-    ...POST,
-  },
-  {
-    src: `${DIR}/5.webp`,
-    alt: "Ms. Kumar’s post — “not your usual Sunday brunch”, an invitation to a farm-feast picnic in the garden",
-    width: 3564,
-    height: 5457,
-    // The post sits on a black story-sized canvas; show only the post.
-    crop: { x: 125, y: 980, width: 2951, height: 3478 },
-  },
-  {
-    src: `${DIR}/6.webp`,
-    alt: "Ms. Kumar’s post — “Centuries of wisdom, condensed” over hands holding a bowl of turmeric milk among spices",
-    width: 3072,
-    height: 4752,
-    crop: { x: 97, y: 336, width: 2950, height: 3463 },
-  },
-  {
-    src: `${DIR}/7.webp`,
-    alt: "Ms. Kumar’s post — “No pesticides. No preservatives. No pretending.” in red on pink",
-    ...POST,
-  },
-  {
-    src: `${DIR}/8.webp`,
-    alt: "Ms. Kumar’s post — “The Organic Reality Check”, on getting our hands muddy so your food stays clean",
-    ...POST,
-  },
-];
+/** The social grid: six posts, three to a row, in one image. */
+const GRID: Shot & { crop: Crop } = {
+  src: `${DIR}/grid.png`,
+  alt: "Ms. Kumar’s social grid — the Star Fruit Pickle jar on coral pink; “Our ingredient list: sunshine, soil, seeds, and stubborn love”; a Sunday brunch picnic invitation; “Centuries of wisdom, condensed” over a bowl of turmeric milk; “No pesticides. No preservatives. No pretending.”; and “The Organic Reality Check”",
+  width: 2405,
+  height: 1940,
+  // The posts sit on a white margin; show only the posts.
+  crop: { x: 75, y: 70, width: 2232, height: 1751 },
+};
 
 /** Brand guideline spreads, alternating left and right. */
 const GUIDELINES: Shot[] = [
@@ -174,10 +144,10 @@ export default function MsKumarsPage() {
               <Parallax depth="far">
                 <Shot
                   shot={{
-                    src: `${DIR}/2.webp`,
+                    src: `${DIR}/2.png`,
                     alt: "Ms. Kumar’s Raw Mango Pickle jar among sliced mangoes, shallots and chilli powder",
-                    width: 7434,
-                    height: 7434,
+                    width: 1863,
+                    height: 1863,
                   }}
                   sizes="(min-width: 640px) 48vw, 100vw"
                 />
@@ -204,49 +174,31 @@ export default function MsKumarsPage() {
         <div className="page-container pb-30 sm:pb-42 lg:pb-60">
           <h2 className="sr-only">Ms. Kumar&rsquo;s — social content</h2>
 
-          {/* Three to a row with an even gutter, narrower than the page and
-              centred. Every tile takes the posts' shape; the taller ones are
-              cropped to it. */}
-          {/* Each tile fades up on its own, in a diagonal wave from the top
-              left, with a shorter rise than the default to keep it gentle. */}
-          <ul className="mx-auto grid grid-cols-3 gap-0.5 sm:w-[64%] sm:gap-1">
-            {TILES.map(({ crop, ...shot }, index) => (
-              <li key={shot.src}>
-                <Reveal
-                  distance={40}
-                  delay={REVEAL.stagger * ((index % 3) + Math.floor(index / 3))}
-                >
-                  <div className="relative aspect-[2946/3465] overflow-hidden">
-                    {crop ? (
-                      // Scale the whole image up so the crop fills the tile.
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt}
-                        width={shot.width}
-                        height={shot.height}
-                        sizes="(min-width: 640px) 30vw, 45vw"
-                        className="absolute max-w-none"
-                        style={{
-                          width: `${(shot.width / crop.width) * 100}%`,
-                          height: `${(shot.height / crop.height) * 100}%`,
-                          left: `${(-crop.x / crop.width) * 100}%`,
-                          top: `${(-crop.y / crop.height) * 100}%`,
-                        }}
-                      />
-                    ) : (
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt}
-                        fill
-                        sizes="(min-width: 640px) 22vw, 33vw"
-                        className="object-cover"
-                      />
-                    )}
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          {/* Narrower than the page and centred. */}
+          <Reveal distance={40} className="mx-auto sm:w-[64%]">
+            <div
+              className="relative overflow-hidden"
+              style={{
+                aspectRatio: `${GRID.crop.width} / ${GRID.crop.height}`,
+              }}
+            >
+              {/* Scale the whole image up so the crop fills the frame. */}
+              <Image
+                src={GRID.src}
+                alt={GRID.alt}
+                width={GRID.width}
+                height={GRID.height}
+                sizes="(min-width: 640px) 64vw, 100vw"
+                className="absolute max-w-none"
+                style={{
+                  width: `${(GRID.width / GRID.crop.width) * 100}%`,
+                  height: `${(GRID.height / GRID.crop.height) * 100}%`,
+                  left: `${(-GRID.crop.x / GRID.crop.width) * 100}%`,
+                  top: `${(-GRID.crop.y / GRID.crop.height) * 100}%`,
+                }}
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -261,38 +213,43 @@ export default function MsKumarsPage() {
               side starts 35.3% below the last on that side, and the right
               side runs 21.2% behind the left, so the negative top margins
               are 21.2 − 25.5 = −4.3% (left → right) and
-              35.3 − 21.2 − 25.5 = −11.4% (right → left). One column on
-              phones. */}
-          {/* Each spread fades up gently as it arrives; the right-hand ones
-              also drift a little behind the scroll, so the two sides slide
-              apart in depth. The shadow rides with the image, so it fades in
-              with it. */}
-          <ul className="space-y-6 sm:space-y-0">
+              35.3 − 21.2 − 25.5 = −11.4% (right → left). On phones the
+              spreads are wider so they stay legible: 85% wide (47.8% tall),
+              the right ones 15% in, each 44.8% below the last, so the overlap
+              is 44.8 − 47.8 = −3% both ways. Each one also sits on top of
+              the last, so only a strip at the foot of a spread is covered and
+              the headings at the top stay readable. */}
+          {/* The two sides drift at different speeds as the page scrolls —
+              the left ones a little ahead of it, the right ones behind — so
+              they slide past each other in depth. Each rests at its true place
+              mid-screen. The shadow rides with the image. */}
+          <ul>
             {GUIDELINES.map((shot, index) => {
               const left = index % 2 === 0;
               const image = (
-                <Shot shot={shot} sizes="(min-width: 640px) 45vw, 100vw" />
+                <Shot shot={shot} sizes="(min-width: 640px) 45vw, 85vw" />
               );
 
               return (
                 <li
                   key={shot.src}
-                  className={`relative sm:w-[45.4%] ${
+                  className={`relative w-[85%] sm:w-[45.4%] ${
                     left
-                      ? "sm:z-10 sm:ml-[5.9%] sm:not-first:-mt-[11.4%]"
-                      : "sm:-mt-[4.3%] sm:ml-[48.6%]"
+                      ? "not-first:-mt-[3%] sm:z-10 sm:ml-[5.9%] sm:not-first:-mt-[11.4%]"
+                      : "-mt-[3%] ml-[15%] sm:-mt-[4.3%] sm:ml-[48.6%]"
                   }`}
                 >
-                  <Reveal
-                    distance={60}
+                  <Parallax
+                    depth={left ? "near" : "mid"}
+                    mobile="subtle"
                     className={
                       left
-                        ? "sm:shadow-[0_1.5vw_3vw_rgba(0,0,0,0.6)]"
-                        : undefined
+                        ? "shadow-[0_1.5vw_3vw_rgba(0,0,0,0.6)]"
+                        : "shadow-[0_1.5vw_3vw_rgba(0,0,0,0.6)] sm:shadow-none"
                     }
                   >
-                    {left ? image : <Parallax depth={40}>{image}</Parallax>}
-                  </Reveal>
+                    {image}
+                  </Parallax>
                 </li>
               );
             })}

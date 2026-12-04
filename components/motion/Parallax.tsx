@@ -26,6 +26,11 @@ type ParallaxProps = {
    * holds still (pair it with a mobile-only `Reveal`).
    */
   mobile?: "minimal" | "subtle" | "off";
+  /**
+   * Px of drift below `lg`, in place of `mobile`. For neighbours that overlap
+   * on phones, where the presets would slide one too far over the other.
+   */
+  mobileDepth?: number;
 };
 
 const MOBILE_DEPTHS = {
@@ -60,17 +65,20 @@ export default function Parallax({
   depth = "mid",
   className,
   mobile = "minimal",
+  mobileDepth,
 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isDesktop = useIsDesktop();
   const mobileDepths = MOBILE_DEPTHS[mobile];
   // Px numbers shrink on mobile by the same ratio as the `far` preset.
   const range =
-    typeof depth === "number"
-      ? isDesktop
-        ? depth
-        : depth * (mobileDepths.far / PARALLAX_DEPTH.far)
-      : (isDesktop ? PARALLAX_DEPTH : mobileDepths)[depth];
+    !isDesktop && mobileDepth !== undefined
+      ? mobileDepth
+      : typeof depth === "number"
+        ? isDesktop
+          ? depth
+          : depth * (mobileDepths.far / PARALLAX_DEPTH.far)
+        : (isDesktop ? PARALLAX_DEPTH : mobileDepths)[depth];
 
   // Kept as a motion value so a breakpoint change re-drives the transform.
   const rangeValue = useMotionValue(range);

@@ -268,58 +268,56 @@ export default function RegaliumPage() {
         <div className="page-container pb-24 sm:pb-36 lg:pb-48">
           <h2 className="sr-only">Regalium — brand identity deck</h2>
 
-          {/* Three overlapping deck slides on large screens; a plain stack below that.
-              On large screens each slide sits at its own depth, so they slide past
-              one another on scroll; below that they hold still and fade up in turn
-              instead. Position classes live on the Parallax wrappers. */}
-          <div className="flex flex-col gap-6 lg:relative lg:block lg:aspect-[816/621] lg:gap-0">
+          {/* Three overlapping deck slides, each at its own depth, so they slide
+              past one another on scroll. On large screens they sit where the
+              layout puts them. Below that they run down the page 85% wide —
+              left, right, then between — each overlapping the foot of the last
+              by 3% of the width and sitting on top of it, so the text at the
+              top of every slide stays readable. On phones they drift gently
+              and in turn, so no slide slides far over its neighbour. Position classes live on the
+              Parallax wrappers. */}
+          <div className="lg:relative lg:aspect-[816/621]">
             <Parallax
               depth="mid"
-              mobile="off"
-              className="lg:absolute lg:top-[7.6%] lg:left-[5.9%] lg:z-20 lg:w-[49.8%]"
+              mobileDepth={20}
+              className="w-[85%] lg:absolute lg:top-[7.6%] lg:left-[5.9%] lg:z-20 lg:w-[49.8%]"
             >
-              <Reveal mobileOnly>
-                <Image
-                  src="/images/projects/regalium/Asset 15-no-shadow.webp"
-                  alt="Regalium identity slide — the plot and card shapes, and how the building’s angles inspire the wordmark and patterns"
-                  width={1238}
-                  height={697}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
-                />
-              </Reveal>
+              <Image
+                src="/images/projects/regalium/Asset 15-no-shadow.webp"
+                alt="Regalium identity slide — the plot and card shapes, and how the building’s angles inspire the wordmark and patterns"
+                width={1238}
+                height={697}
+                sizes="(min-width: 1024px) 50vw, 85vw"
+                className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
+              />
             </Parallax>
             <Parallax
               depth="far"
-              mobile="off"
-              className="lg:absolute lg:top-[28.3%] lg:left-[46.8%] lg:z-10 lg:w-[47.3%]"
+              mobileDepth={-15}
+              className="-mt-[3%] ml-[15%] w-[85%] lg:absolute lg:top-[28.3%] lg:left-[46.8%] lg:z-10 lg:m-0 lg:w-[47.3%]"
             >
-              <Reveal mobileOnly>
-                <Image
-                  src="/images/projects/regalium/Asset 16@4x.webp"
-                  alt="Regalium Bangalore slide — Koramangala and the CBD’s elite residents"
-                  width={1181}
-                  height={665}
-                  sizes="(min-width: 1024px) 47vw, 100vw"
-                  className="h-auto w-full"
-                />
-              </Reveal>
+              <Image
+                src="/images/projects/regalium/Asset 16@4x.webp"
+                alt="Regalium Bangalore slide — Koramangala and the CBD’s elite residents"
+                width={1181}
+                height={665}
+                sizes="(min-width: 1024px) 47vw, 85vw"
+                className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)] lg:shadow-none"
+              />
             </Parallax>
             <Parallax
               depth="near"
-              mobile="off"
-              className="lg:absolute lg:top-[55.1%] lg:left-[21.4%] lg:z-30 lg:w-[47.4%]"
+              mobileDepth={20}
+              className="-mt-[3%] ml-[7.5%] w-[85%] lg:absolute lg:top-[55.1%] lg:left-[21.4%] lg:z-30 lg:m-0 lg:w-[47.4%]"
             >
-              <Reveal mobileOnly>
-                <Image
-                  src="/images/projects/regalium/Asset 17@4x.webp"
-                  alt="Regalium Bangalore slide — “As India’s luxury landscape continues to evolve, Regalium offers a glimpse into the future of urban living”"
-                  width={1181}
-                  height={664}
-                  sizes="(min-width: 1024px) 47vw, 100vw"
-                  className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
-                />
-              </Reveal>
+              <Image
+                src="/images/projects/regalium/Asset 17@4x.webp"
+                alt="Regalium Bangalore slide — “As India’s luxury landscape continues to evolve, Regalium offers a glimpse into the future of urban living”"
+                width={1181}
+                height={664}
+                sizes="(min-width: 1024px) 47vw, 85vw"
+                className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
+              />
             </Parallax>
           </div>
         </div>

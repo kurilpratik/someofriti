@@ -39,10 +39,10 @@ const SCREENS: Shot[] = [
     height: 2153,
   },
   {
-    src: `${DIR}/3.webp`,
+    src: `${DIR}/3.png`,
     alt: "Qomix home feed — category tabs, a “Bug appétit!” story card and a Rubik's Cube antibiotic post under Science and Technology",
-    width: 955,
-    height: 2153,
+    width: 1127,
+    height: 2441,
   },
 ];
 
@@ -95,10 +95,10 @@ const COVERS: Shot[] = [
     height: 1799,
   },
   {
-    src: `${DIR}/13.webp`,
+    src: `${DIR}/13.png`,
     alt: "The (Fine) Art of Protest cover — a raised fist with Arabic script on the wrist above a crowd waving Lebanese flags",
-    width: 1444,
-    height: 1801,
+    width: 1764,
+    height: 2199,
   },
 ];
 
