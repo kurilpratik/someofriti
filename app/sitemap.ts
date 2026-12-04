@@ -3,9 +3,7 @@ import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-
+export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
   return [

@@ -41,15 +41,9 @@ const headingClass =
 const linkClass =
   "inline-block text-[#f5f1ea]/80 transition-colors duration-200 hover:text-[#f5f1ea] focus-visible:text-[#f5f1ea] active:text-[#f5f1ea]";
 
-// Cache Components rejects a bare `new Date()` during prerender; caching the
-// year keeps the footer static while it still rolls over on revalidation.
-async function getCurrentYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
-export default async function Footer() {
-  const year = await getCurrentYear();
+export default function Footer() {
+  // Pages are prerendered, so this is the year of the last deploy.
+  const year = new Date().getFullYear();
 
   return (
     <footer className="mt-auto w-full bg-black text-[#f5f1ea]">
