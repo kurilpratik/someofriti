@@ -78,9 +78,11 @@ export default function Home() {
         }}
       />
       <Preloader />
-      <Hero />
       <Navbar />
-      <ProjectsAtAGlance />
+      <main>
+        <Hero />
+        <ProjectsAtAGlance />
+      </main>
       <Footer />
     </>
   );
