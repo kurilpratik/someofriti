@@ -109,6 +109,30 @@ body {
   }
 }
 
+/* A pulsing red star marks the footer links that sit outside the main nav. */
+@keyframes footer-star-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}
+
+.footer-star {
+  transform-origin: center;
+  animation: footer-star-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-star {
+    animation: none;
+  }
+}
+
 .hero-title {
   font-family: var(--font-degular);
 }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import SamePageLink from "@/components/SamePageLink";
@@ -15,8 +16,24 @@ const pageLinks = [
   { label: "Services", href: "/about#services" },
   { label: "Who is this?", href: "/about" },
   { label: "Hire", href: "/hire" },
-  { label: "Playtime", href: "/playtime" },
+  { label: "More Work", href: "/more-work", extra: true },
+  { label: "Playtime", href: "/playtime", extra: true },
 ];
+
+// Marks the pages that live outside the main navigation.
+function ExtraStar() {
+  return (
+    <Image
+      src="/images/logo/red-star.svg"
+      alt=""
+      aria-hidden="true"
+      width={76}
+      height={76}
+      unoptimized
+      className="footer-star relative -top-[0.45em] ml-1 inline-block size-[0.7em] align-baseline"
+    />
+  );
+}
 
 const headingClass =
   "mb-5 text-[0.72rem] font-medium tracking-[0.2em] text-[#f5f1ea]/45 uppercase";
@@ -96,6 +113,11 @@ export default async function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/more-work" className={linkClass}>
+                    More Work
+                  </Link>
+                </li>
               </ul>
             </nav>
 
@@ -106,6 +128,7 @@ export default async function Footer() {
                   <li key={item.label}>
                     <SamePageLink href={item.href} className={linkClass}>
                       {item.label}
+                      {item.extra && <ExtraStar />}
                     </SamePageLink>
                   </li>
                 ))}
