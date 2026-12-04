@@ -14,10 +14,10 @@ import {
 const pageLinks = [
   { label: "Projects", href: "/#projects" },
   { label: "Services", href: "/about#services" },
-  { label: "Who is this?", href: "/about" },
-  { label: "Hire", href: "/hire" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/hire" },
+  { label: "Playtime", href: "/playtime" },
   { label: "More Work", href: "/more-work", extra: true },
-  { label: "Playtime", href: "/playtime", extra: true },
 ];
 
 // Marks the pages that live outside the main navigation.

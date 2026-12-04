@@ -272,14 +272,14 @@ export default function RegaliumPage() {
               past one another on scroll. On large screens they sit where the
               layout puts them. Below that they run down the page 85% wide —
               left, right, then between — each overlapping the foot of the last
-              by 3% of the width and sitting on top of it, so the text at the
+              by 1% of the width and sitting on top of it, so the text at the
               top of every slide stays readable. On phones they drift gently
               and in turn, so no slide slides far over its neighbour. Position classes live on the
               Parallax wrappers. */}
           <div className="lg:relative lg:aspect-[816/621]">
             <Parallax
               depth="mid"
-              mobileDepth={20}
+              mobileDepth={12}
               className="w-[85%] lg:absolute lg:top-[7.6%] lg:left-[5.9%] lg:z-20 lg:w-[49.8%]"
             >
               <Image
@@ -293,8 +293,8 @@ export default function RegaliumPage() {
             </Parallax>
             <Parallax
               depth="far"
-              mobileDepth={-15}
-              className="-mt-[3%] ml-[15%] w-[85%] lg:absolute lg:top-[28.3%] lg:left-[46.8%] lg:z-10 lg:m-0 lg:w-[47.3%]"
+              mobileDepth={-8}
+              className="-mt-[1%] ml-[15%] w-[85%] lg:absolute lg:top-[28.3%] lg:left-[46.8%] lg:z-10 lg:m-0 lg:w-[47.3%]"
             >
               <Image
                 src="/images/projects/regalium/Asset 16@4x.webp"
@@ -307,8 +307,8 @@ export default function RegaliumPage() {
             </Parallax>
             <Parallax
               depth="near"
-              mobileDepth={20}
-              className="-mt-[3%] ml-[7.5%] w-[85%] lg:absolute lg:top-[55.1%] lg:left-[21.4%] lg:z-30 lg:m-0 lg:w-[47.4%]"
+              mobileDepth={12}
+              className="-mt-[1%] ml-[7.5%] w-[85%] lg:absolute lg:top-[55.1%] lg:left-[21.4%] lg:z-30 lg:m-0 lg:w-[47.4%]"
             >
               <Image
                 src="/images/projects/regalium/Asset 17@4x.webp"
