@@ -41,13 +41,23 @@ type Project = ProjectSummary & {
    * the gap kept between the artwork and the tile edge.
    */
   matte?: { background: string; padding: string };
+  /** Images the tile slides through, in order, in place of `src`. */
+  slides?: string[];
 };
 
 type Rect = { x: number; y: number; w: number; h: number };
 
 type Layout = Pick<
   Project,
-  "aspect" | "grid" | "compact" | "ring" | "phase" | "size" | "position" | "matte"
+  | "aspect"
+  | "grid"
+  | "compact"
+  | "ring"
+  | "phase"
+  | "size"
+  | "position"
+  | "matte"
+  | "slides"
 >;
 
 /**
@@ -68,8 +78,8 @@ const LAYOUT: Record<string, Layout> = {
   },
   "bira-netflix": {
     aspect: 509 / 555,
-    grid: { col: 1, row: 0, colSpan: 1, rowSpan: 1 },
-    compact: { col: 1, row: 0, colSpan: 1, rowSpan: 1 },
+    grid: { col: 1, row: 1, colSpan: 1, rowSpan: 1 },
+    compact: { col: 1, row: 2, colSpan: 1, rowSpan: 1 },
     ring: 1,
     phase: 0.1,
     size: 0.2,
@@ -79,8 +89,8 @@ const LAYOUT: Record<string, Layout> = {
   },
   pooof: {
     aspect: 2673 / 997,
-    grid: { col: 2, row: 0, colSpan: 2, rowSpan: 1 },
-    compact: { col: 0, row: 1, colSpan: 2, rowSpan: 1 },
+    grid: { col: 2, row: 2, colSpan: 2, rowSpan: 1 },
+    compact: { col: 0, row: 5, colSpan: 2, rowSpan: 1 },
     ring: 1,
     phase: 0.3,
     size: 0.12,
@@ -98,11 +108,12 @@ const LAYOUT: Record<string, Layout> = {
     ring: 0,
     phase: 0.25,
     size: 0.28,
+    slides: [3, 2, 1, 4].map((n) => `/images/projects/nature/${n}.webp`),
   },
   "bangalore-art-weekend": {
     aspect: 504 / 552,
-    grid: { col: 1, row: 1, colSpan: 1, rowSpan: 1 },
-    compact: { col: 1, row: 2, colSpan: 1, rowSpan: 1 },
+    grid: { col: 1, row: 0, colSpan: 1, rowSpan: 1 },
+    compact: { col: 1, row: 0, colSpan: 1, rowSpan: 1 },
     ring: 0,
     phase: 0.5,
     size: 0.21,
@@ -125,8 +136,8 @@ const LAYOUT: Record<string, Layout> = {
   },
   "ms-kumars": {
     aspect: 5979 / 4551,
-    grid: { col: 2, row: 2, colSpan: 2, rowSpan: 1 },
-    compact: { col: 0, row: 5, colSpan: 2, rowSpan: 1 },
+    grid: { col: 2, row: 0, colSpan: 2, rowSpan: 1 },
+    compact: { col: 0, row: 1, colSpan: 2, rowSpan: 1 },
     ring: 0,
     phase: 0.75,
     size: 0.2,
@@ -302,6 +313,64 @@ function layoutCards(
   }
 }
 
+/** How long each slide stays put, and how long the slide across takes, in ms. */
+const SLIDE_HOLD = 3200;
+const SLIDE_DURATION = 800;
+
+/**
+ * Slides right to left through `slides`, looping. Each slide sits one tile-width
+ * from the current one by its distance in the loop; only the slide leaving and
+ * the one arriving animate, so the rest reposition off-screen unseen.
+ */
+function Slideshow({ slides }: { slides: string[] }) {
+  const reduceMotion = useReducedMotion();
+  const [current, setCurrent] = useState(0);
+  const count = slides.length;
+
+  useEffect(() => {
+    if (reduceMotion || count < 2) return;
+
+    const id = window.setInterval(
+      () => setCurrent((index) => (index + 1) % count),
+      SLIDE_HOLD + SLIDE_DURATION,
+    );
+
+    return () => window.clearInterval(id);
+  }, [reduceMotion, count]);
+
+  return (
+    <>
+      {slides.map((src, index) => {
+        const offset = (index - current + count) % count;
+        const leaving = offset === count - 1;
+        const visible = offset === 0 || leaving;
+
+        return (
+          <div
+            key={src}
+            className="absolute inset-0"
+            style={{
+              transform: `translateX(${leaving ? -100 : offset * 100}%)`,
+              transition: visible
+                ? `transform ${SLIDE_DURATION}ms cubic-bezier(0.65, 0, 0.35, 1)`
+                : "none",
+            }}
+          >
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 50vw, 25vw"
+              priority={index === 0}
+              className="object-cover"
+            />
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 export default function ProjectsAtAGlance() {
   const reduceMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
@@ -394,7 +463,9 @@ export default function ProjectsAtAGlance() {
                 height: "33%",
               }}
             >
-              {project.srcType === "video" ? (
+              {project.slides ? (
+                <Slideshow slides={project.slides} />
+              ) : project.srcType === "video" ? (
                 <video
                   src={project.src}
                   autoPlay
@@ -471,8 +542,28 @@ export default function ProjectsAtAGlance() {
             className="**:[[role=slider]]:bg-brand-primary **:[[role=slider]]:ring-brand-primary/30 [&>div:first-of-type]:bg-brand-primary/45 h-9 **:[[role=slider]]:h-4.5"
           />
 
-          <p className="body-copy text-muted-foreground text-center text-[0.85rem]">
-            Control the slider to go from structure to creative!
+          <p className="body-copy text-brand-ivory/85 text-center text-[0.95rem]">
+            Control the slider to go from structure to creative,
+            <br />
+            or see{" "}
+            <Link
+              href="/more-work"
+              className="group text-brand-ivory hover:text-brand-primary focus-visible:outline-brand-primary inline-flex items-center gap-1 font-semibold whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              more work
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-[0.85em] transition-transform duration-300 group-hover:translate-x-1"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </Link>
           </p>
         </div>
       </div>
