@@ -46,6 +46,17 @@ export const PARALLAX_DEPTH_MOBILE = {
   far: 10,
 } as const;
 
+/**
+ * Opt-in mobile depths (`<Parallax mobile="subtle">`) for pages whose stacks
+ * have room to move: under half of desktop, so the drift is gentle but
+ * clearly visible. Give stacked neighbours at least ~56px of gap.
+ */
+export const PARALLAX_DEPTH_MOBILE_SUBTLE = {
+  near: -30,
+  mid: 40,
+  far: 60,
+} as const;
+
 /** Viewports narrower than this use `PARALLAX_DEPTH_MOBILE` (Tailwind's `lg`). */
 export const PARALLAX_DESKTOP_QUERY = "(min-width: 64rem)";
 

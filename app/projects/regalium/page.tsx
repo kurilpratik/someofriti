@@ -135,7 +135,7 @@ export default function RegaliumPage() {
               </Reveal>
               {/* Set a touch deeper than its neighbour, so the pair separates on scroll. */}
               <Reveal delay={REVEAL.stagger * 2}>
-                <Parallax depth="far">
+                <Parallax depth="far" mobile="subtle">
                   <Image
                     src="/images/projects/regalium/Asset 5@4x.webp"
                     alt="Regalium opening invitation — “Step into luxury”"
@@ -173,7 +173,7 @@ export default function RegaliumPage() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-4 lg:items-start lg:gap-x-[2.8%]">
             {/* 1 — "Step into luxury" card with the arched-bar photo laid over its top. */}
             <Reveal>
-              <Parallax depth="far">
+              <Parallax depth="far" mobile="subtle">
                 <div className="relative aspect-[506/698] w-full lg:mt-[16%]">
                   <Image
                     src="/images/projects/regalium/Asset 12@4x.webp"
@@ -197,7 +197,7 @@ export default function RegaliumPage() {
 
             {/* 2 — brand statement. */}
             <Reveal delay={REVEAL.stagger}>
-              <Parallax depth="near">
+              <Parallax depth="near" mobile="subtle">
                 <div className="relative aspect-[506/698] w-full">
                   <Image
                     src="/images/projects/regalium/Asset 13@4x.webp"
@@ -213,7 +213,7 @@ export default function RegaliumPage() {
             {/* 3 — hotel lobby in a solid burgundy frame; the frame colour also fills a
                 triangle in the top-right and bottom-left corners of the photo. */}
             <Reveal delay={REVEAL.stagger * 2}>
-              <Parallax depth="far">
+              <Parallax depth="far" mobile="subtle">
                 <div className="aspect-[495/682] w-full bg-[#5f1b1e] p-[1.9%] lg:mt-[16%]">
                   <div className="relative size-full">
                     <Image
@@ -238,7 +238,7 @@ export default function RegaliumPage() {
 
             {/* 4 — "Where indulgence finds a new address" artwork over looping burgundy satin. */}
             <Reveal delay={REVEAL.stagger * 3}>
-              <Parallax depth="near">
+              <Parallax depth="near" mobile="subtle">
                 <div className="relative isolate flex aspect-[248/342] w-full items-center justify-center overflow-hidden bg-[#2a0a0d]">
                   <SilkBackground className="-z-10" />
                   <Image
@@ -269,47 +269,57 @@ export default function RegaliumPage() {
           <h2 className="sr-only">Regalium — brand identity deck</h2>
 
           {/* Three overlapping deck slides on large screens; a plain stack below that.
-              Each slide sits at its own depth, so they slide past one another on
-              scroll. Position classes live on the Parallax wrappers. */}
+              On large screens each slide sits at its own depth, so they slide past
+              one another on scroll; below that they hold still and fade up in turn
+              instead. Position classes live on the Parallax wrappers. */}
           <div className="flex flex-col gap-6 lg:relative lg:block lg:aspect-[816/621] lg:gap-0">
             <Parallax
               depth="mid"
+              mobile="off"
               className="lg:absolute lg:top-[7.6%] lg:left-[5.9%] lg:z-20 lg:w-[49.8%]"
             >
-              <Image
-                src="/images/projects/regalium/Asset 15-no-shadow.webp"
-                alt="Regalium identity slide — the plot and card shapes, and how the building’s angles inspire the wordmark and patterns"
-                width={1238}
-                height={697}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
-              />
+              <Reveal mobileOnly>
+                <Image
+                  src="/images/projects/regalium/Asset 15-no-shadow.webp"
+                  alt="Regalium identity slide — the plot and card shapes, and how the building’s angles inspire the wordmark and patterns"
+                  width={1238}
+                  height={697}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
+                />
+              </Reveal>
             </Parallax>
             <Parallax
               depth="far"
+              mobile="off"
               className="lg:absolute lg:top-[28.3%] lg:left-[46.8%] lg:z-10 lg:w-[47.3%]"
             >
-              <Image
-                src="/images/projects/regalium/Asset 16@4x.webp"
-                alt="Regalium Bangalore slide — Koramangala and the CBD’s elite residents"
-                width={1181}
-                height={665}
-                sizes="(min-width: 1024px) 47vw, 100vw"
-                className="h-auto w-full"
-              />
+              <Reveal mobileOnly>
+                <Image
+                  src="/images/projects/regalium/Asset 16@4x.webp"
+                  alt="Regalium Bangalore slide — Koramangala and the CBD’s elite residents"
+                  width={1181}
+                  height={665}
+                  sizes="(min-width: 1024px) 47vw, 100vw"
+                  className="h-auto w-full"
+                />
+              </Reveal>
             </Parallax>
             <Parallax
               depth="near"
+              mobile="off"
               className="lg:absolute lg:top-[55.1%] lg:left-[21.4%] lg:z-30 lg:w-[47.4%]"
             >
-              <Image
-                src="/images/projects/regalium/Asset 17@4x.webp"
-                alt="Regalium Bangalore slide — “As India’s luxury landscape continues to evolve, Regalium offers a glimpse into the future of urban living”"
-                width={1181}
-                height={664}
-                sizes="(min-width: 1024px) 47vw, 100vw"
-                className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
-              />
+              <Reveal mobileOnly>
+                <Image
+                  src="/images/projects/regalium/Asset 17@4x.webp"
+                  alt="Regalium Bangalore slide — “As India’s luxury landscape continues to evolve, Regalium offers a glimpse into the future of urban living”"
+                  width={1181}
+                  height={664}
+                  sizes="(min-width: 1024px) 47vw, 100vw"
+                  className="h-auto w-full shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
+                />
+              </Reveal>
             </Parallax>
           </div>
         </div>

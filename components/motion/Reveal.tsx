@@ -12,6 +12,8 @@ type RevealProps = {
   delay?: number;
   /** Override how far (px) this block rises. */
   distance?: number;
+  /** Reveal only below `lg`; on larger screens the block sits in place from the start. */
+  mobileOnly?: boolean;
 };
 
 /**
@@ -27,11 +29,17 @@ export default function Reveal({
   className,
   delay = 0,
   distance = REVEAL.distance,
+  mobileOnly = false,
 }: RevealProps) {
   return (
     <motion.div
       data-scroll-motion
-      className={className}
+      // `!important` beats the inline opacity/transform the library writes.
+      className={
+        mobileOnly
+          ? `lg:transform-none! lg:opacity-100! ${className ?? ""}`
+          : className
+      }
       initial={{ opacity: 0, y: distance, scale: REVEAL.scale }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: REVEAL.margin }}

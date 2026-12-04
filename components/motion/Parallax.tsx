@@ -1,16 +1,12 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import {
   PARALLAX_DEPTH,
   PARALLAX_DEPTH_MOBILE,
+  PARALLAX_DEPTH_MOBILE_SUBTLE,
   PARALLAX_DESKTOP_QUERY,
   type ParallaxDepth,
 } from "@/components/motion/config";
@@ -24,10 +20,19 @@ type ParallaxProps = {
   depth?: ParallaxDepth | number;
   /** Layout classes for the wrapper — it takes the child's place in the layout. */
   className?: string;
+  /**
+   * Drift below `lg`: "minimal" (default) nearly holds still; "subtle" uses
+   * `PARALLAX_DEPTH_MOBILE_SUBTLE` for a gentle but visible drift; "off"
+   * holds still (pair it with a mobile-only `Reveal`).
+   */
+  mobile?: "minimal" | "subtle" | "off";
 };
 
-/** Px numbers shrink on mobile by the same ratio as the `far` preset. */
-const MOBILE_RATIO = PARALLAX_DEPTH_MOBILE.far / PARALLAX_DEPTH.far;
+const MOBILE_DEPTHS = {
+  minimal: PARALLAX_DEPTH_MOBILE,
+  subtle: PARALLAX_DEPTH_MOBILE_SUBTLE,
+  off: { near: 0, mid: 0, far: 0 },
+} as const;
 
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(false);
@@ -54,15 +59,18 @@ export default function Parallax({
   children,
   depth = "mid",
   className,
+  mobile = "minimal",
 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isDesktop = useIsDesktop();
+  const mobileDepths = MOBILE_DEPTHS[mobile];
+  // Px numbers shrink on mobile by the same ratio as the `far` preset.
   const range =
     typeof depth === "number"
       ? isDesktop
         ? depth
-        : depth * MOBILE_RATIO
-      : (isDesktop ? PARALLAX_DEPTH : PARALLAX_DEPTH_MOBILE)[depth];
+        : depth * (mobileDepths.far / PARALLAX_DEPTH.far)
+      : (isDesktop ? PARALLAX_DEPTH : mobileDepths)[depth];
 
   // Kept as a motion value so a breakpoint change re-drives the transform.
   const rangeValue = useMotionValue(range);
