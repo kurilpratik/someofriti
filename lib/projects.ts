@@ -93,7 +93,7 @@ export const PROJECTS: ProjectSummary[] = [
     slug: "nature-morte",
     title: "Nature Morte",
     alt: "Strange Attractors exhibition poster for Bharti Kher",
-    src: "/images/glance/Asset 14@4x.jpg",
+    src: "/images/glance/Asset 13@4x.webp",
     client: "Nature Morte",
     year: 2021,
     workTypes: [
@@ -185,16 +185,10 @@ export const PROJECTS: ProjectSummary[] = [
     },
   },
   {
-    slug: "xarpie",
-    title: "Xarpie",
-    alt: "Xarpie AI solutions book cover",
-    src: "/images/glance/Asset 10@4x.webp",
-  },
-  {
     slug: "madstarbase",
     title: "MadStarBase",
-    alt: "Saat Samundar cover — a film star cut out against pink dahlias in a plum frame",
-    src: "/images/projects/madstar/saat samundar-03.jpg",
+    alt: "MadStarBase wordmark beside the DJ duo on a basketball court, ringed by UFOs and rainbow trails",
+    src: "/images/projects/madstar/madstar-hero.jpg",
     client: "MadStarBase",
     year: "2024-25",
     workTypes: ["Branding", "Identity", "print"],
@@ -233,8 +227,8 @@ export const PROJECTS: ProjectSummary[] = [
   {
     slug: "qomix",
     title: "Qomix",
-    alt: "Qomix — Good Science, Bad Poetry comic cover",
-    src: "/images/projects/qomix/11.webp",
+    alt: "Qomix — “An antibiotic inspired by a Rubik’s Cube” comic cover",
+    src: "/images/glance/rubiks.png",
     client: "Qomix",
     year: 2023,
     workTypes: [
@@ -277,8 +271,8 @@ export const PROJECTS: ProjectSummary[] = [
   {
     slug: "pooof",
     title: "Pooof",
-    alt: "POOOF! Sea Salt and Kaffir Lime kettle chips pack, covered in hand-drawn characters",
-    src: "/images/projects/pooof/3.webp",
+    alt: "Doodle sketches in progress beside the finished POOOF! kettle chips pack on yellow",
+    src: "/images/glance/pooof.png",
     client: "Pooof",
     year: 2015,
     workTypes: ["Identity", "Packaging"],

@@ -18,88 +18,129 @@ type GridSpan = {
 type Project = ProjectSummary & {
   /** intrinsic width / height — keeps orbiting cards on their true proportions */
   aspect: number;
+  /**
+   * Desktop placement on a 4 × 3 grid of equal rows. `row` and `rowSpan` may be
+   * fractional, which lets a column split its rows unevenly (a tall tile over a
+   * short one) while staying aligned with the gaps of its neighbours.
+   */
   grid: GridSpan;
+  /** Placement on the 2-column phone grid. */
+  compact: GridSpan;
   /** 0 = outer loop, 1 = inner loop */
   ring: 0 | 1;
   /** starting position on its loop, 0–1 */
   phase: number;
   /** card height while orbiting, as a fraction of the stage */
   size: number;
+  /** `object-position` for the cropped tile. Defaults to centred. */
+  position?: string;
   /**
-   * Show the whole image inside a solid frame instead of cropping it to the
-   * tile. `color` should match the artwork's own background; `padding` is the
-   * gap kept between the artwork and the tile edge.
+   * Show the whole image inside a frame instead of cropping it to the tile.
+   * `background` is any CSS background and should match the artwork's own edges
+   * (a gradient works for artwork with more than one edge colour); `padding` is
+   * the gap kept between the artwork and the tile edge.
    */
-  matte?: { color: string; padding: string };
+  matte?: { background: string; padding: string };
 };
 
 type Rect = { x: number; y: number; w: number; h: number };
 
 type Layout = Pick<
   Project,
-  "aspect" | "grid" | "ring" | "phase" | "size" | "matte"
+  "aspect" | "grid" | "compact" | "ring" | "phase" | "size" | "position" | "matte"
 >;
+
+/**
+ * Nature Morte's poster runs from the middle row into the bottom one, with
+ * Regalium tucked underneath. This is where that split falls, in rows.
+ */
+const TALL_SPLIT = 1.42;
 
 /** How each project sits in the grid and on the orbit, keyed by slug. */
 const LAYOUT: Record<string, Layout> = {
-  "nature-morte": {
-    aspect: 524 / 734,
+  wallis: {
+    aspect: 503 / 550,
     grid: { col: 0, row: 0, colSpan: 1, rowSpan: 1 },
+    compact: { col: 0, row: 0, colSpan: 1, rowSpan: 1 },
     ring: 0,
-    phase: 0.25,
-    size: 0.3,
+    phase: 0,
+    size: 0.22,
   },
   "bira-netflix": {
     aspect: 509 / 555,
     grid: { col: 1, row: 0, colSpan: 1, rowSpan: 1 },
+    compact: { col: 1, row: 0, colSpan: 1, rowSpan: 1 },
     ring: 1,
-    phase: 0.12,
-    size: 0.21,
-    // The grid cell is wider than this portrait artwork, so cropping it cut
-    // the "Stranger Things" wordmark at the bottom edge.
-    matte: { color: "#ef0016", padding: "6%" },
+    phase: 0.1,
+    size: 0.2,
+    // The cell is wider than this portrait artwork, so cropping it cut the
+    // "Stranger Things" wordmark at the bottom edge.
+    matte: { background: "#ef0016", padding: "6%" },
   },
-  regalium: {
-    aspect: 2048 / 1536,
-    grid: { col: 2, row: 0, colSpan: 2, rowSpan: 2 },
+  pooof: {
+    aspect: 2673 / 997,
+    grid: { col: 2, row: 0, colSpan: 2, rowSpan: 1 },
+    compact: { col: 0, row: 1, colSpan: 2, rowSpan: 1 },
     ring: 1,
-    phase: 0.88,
-    size: 0.3,
+    phase: 0.3,
+    size: 0.12,
+    // Show the whole banner. The bands above and below continue its white
+    // sketch panel and yellow pack panel, which meet 58.2% across.
+    matte: {
+      background: "linear-gradient(to right, #fff 58.2%, #fcf250 58.2%)",
+      padding: "0",
+    },
   },
-  "sbac-law": {
-    aspect: 507 / 555,
-    grid: { col: 0, row: 1, colSpan: 1, rowSpan: 1 },
-    ring: 1,
-    phase: 0.38,
-    size: 0.23,
+  "nature-morte": {
+    aspect: 524 / 734,
+    grid: { col: 0, row: 1, colSpan: 1, rowSpan: TALL_SPLIT },
+    compact: { col: 0, row: 2, colSpan: 1, rowSpan: 1 },
+    ring: 0,
+    phase: 0.25,
+    size: 0.28,
   },
   "bangalore-art-weekend": {
     aspect: 504 / 552,
     grid: { col: 1, row: 1, colSpan: 1, rowSpan: 1 },
+    compact: { col: 1, row: 2, colSpan: 1, rowSpan: 1 },
     ring: 0,
     phase: 0.5,
-    size: 0.22,
+    size: 0.21,
   },
-  xarpie: {
-    aspect: 1069 / 553,
-    grid: { col: 0, row: 2, colSpan: 2, rowSpan: 1 },
+  regalium: {
+    aspect: 2048 / 1536,
+    grid: { col: 0, row: 1 + TALL_SPLIT, colSpan: 1, rowSpan: 2 - TALL_SPLIT },
+    compact: { col: 0, row: 4, colSpan: 1, rowSpan: 1 },
     ring: 1,
-    phase: 0.63,
-    size: 0.18,
+    phase: 0.7,
+    size: 0.2,
   },
-  madstarbase: {
-    aspect: 1,
-    grid: { col: 2, row: 2, colSpan: 1, rowSpan: 1 },
+  "sbac-law": {
+    aspect: 507 / 555,
+    grid: { col: 1, row: 2, colSpan: 1, rowSpan: 1 },
+    compact: { col: 1, row: 4, colSpan: 1, rowSpan: 1 },
+    ring: 1,
+    phase: 0.5,
+    size: 0.21,
+  },
+  "ms-kumars": {
+    aspect: 5979 / 4551,
+    grid: { col: 2, row: 2, colSpan: 2, rowSpan: 1 },
+    compact: { col: 0, row: 5, colSpan: 2, rowSpan: 1 },
     ring: 0,
     phase: 0.75,
-    size: 0.27,
+    size: 0.2,
   },
-  wallis: {
-    aspect: 503 / 550,
-    grid: { col: 3, row: 2, colSpan: 1, rowSpan: 1 },
-    ring: 0,
-    phase: 0,
-    size: 0.24,
+  qomix: {
+    aspect: 1119 / 560,
+    // Show the whole artwork: its near-black background fills any gap, so the
+    // letterboxing is invisible and the cube is never trimmed.
+    matte: { background: "#020202", padding: "0" },
+    grid: { col: 2, row: 1, colSpan: 2, rowSpan: 1 },
+    compact: { col: 0, row: 3, colSpan: 2, rowSpan: 1 },
+    ring: 1,
+    phase: 0.9,
+    size: 0.13,
   },
 };
 
@@ -112,29 +153,11 @@ const PROJECTS: Project[] = PROJECT_LIST.filter(
   ...LAYOUT[project.slug],
 }));
 
-/** Two columns, stacked pairs — used below the `sm` breakpoint. */
-const COMPACT_GRID: GridSpan[] = PROJECTS.map((_, index) => ({
-  col: index % 2,
-  row: Math.floor(index / 2),
-  colSpan: 1,
-  rowSpan: 1,
-}));
-
 const COMPACT_BREAKPOINT = 640;
 const COLS = 4;
+const ROWS = 3;
 const COMPACT_COLS = 2;
-
-/**
- * Row heights in px for the desktop grid: the bottom row is as tall as a column
- * is wide, so its single-column tiles are square; the top two rows split the rest.
- */
-function desktopRowWeights(width: number, height: number, gap: number) {
-  const cellW = (width - gap * (COLS - 1)) / COLS;
-  const rest = Math.max(0, (height - gap * 2 - cellW) / 2);
-
-  return [rest, rest, cellW];
-}
-const COMPACT_ROW_WEIGHTS = [1, 1, 1, 1];
+const COMPACT_ROWS = 6;
 
 /**
  * The orbit is sized as if the stage had this width / height ratio, and sits at
@@ -177,21 +200,17 @@ function gridRect(
   width: number,
   height: number,
   cols: number,
-  rowWeights: number[],
+  rows: number,
   gap: number,
 ): Rect {
   const cellW = (width - gap * (cols - 1)) / cols;
-  const unitH =
-    (height - gap * (rowWeights.length - 1)) /
-    rowWeights.reduce((sum, weight) => sum + weight, 0);
-  const rowsHeight = (from: number, count: number) =>
-    rowWeights.slice(from, from + count).reduce((sum, w) => sum + w, 0) * unitH;
+  const cellH = (height - gap * (rows - 1)) / rows;
 
   return {
     x: span.col * (cellW + gap),
-    y: rowsHeight(0, span.row) + span.row * gap,
-    w: span.colSpan * cellW + (span.colSpan - 1) * gap,
-    h: rowsHeight(span.row, span.rowSpan) + (span.rowSpan - 1) * gap,
+    y: span.row * (cellH + gap),
+    w: span.colSpan * (cellW + gap) - gap,
+    h: span.rowSpan * (cellH + gap) - gap,
   };
 }
 
@@ -237,10 +256,8 @@ function layoutCards(
   const amount = smoothstep(mix);
   const compact = width < COMPACT_BREAKPOINT;
   const cols = compact ? COMPACT_COLS : COLS;
+  const rows = compact ? COMPACT_ROWS : ROWS;
   const gap = compact ? 10 : 16;
-  const rowWeights = compact
-    ? COMPACT_ROW_WEIGHTS
-    : desktopRowWeights(width, height, gap);
 
   // Orbit area: a fixed-ratio band at the bottom of the (taller) stage.
   const orbitHeight = Math.min(
@@ -255,8 +272,8 @@ function layoutCards(
     if (!el) continue;
 
     const project = PROJECTS[i];
-    const span = compact ? COMPACT_GRID[i] : project.grid;
-    const grid = gridRect(span, width, height, cols, rowWeights, gap);
+    const span = compact ? project.compact : project.grid;
+    const grid = gridRect(span, width, height, cols, rows, gap);
     const { rect: orbit, depth } = orbitState(
       project,
       elapsed,
@@ -360,7 +377,7 @@ export default function ProjectsAtAGlance() {
 
         <div
           ref={stageRef}
-          className="relative isolate mt-10 aspect-[0.5] w-full overflow-hidden sm:mt-14 sm:aspect-[1.3]"
+          className="relative isolate mt-10 aspect-[0.36] w-full overflow-hidden sm:mt-14 sm:aspect-[1.24]"
         >
           {PROJECTS.map((project, index) => (
             <Link
@@ -392,7 +409,7 @@ export default function ProjectsAtAGlance() {
                 <div
                   className="absolute inset-0"
                   style={{
-                    backgroundColor: project.matte.color,
+                    background: project.matte.background,
                     padding: project.matte.padding,
                   }}
                 >
@@ -413,6 +430,11 @@ export default function ProjectsAtAGlance() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover"
+                  style={
+                    project.position
+                      ? { objectPosition: project.position }
+                      : undefined
+                  }
                 />
               )}
             </Link>
