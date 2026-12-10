@@ -1,4 +1,54 @@
 import Image from "next/image";
+import { Fragment } from "react";
+
+/**
+ * The copy as columns → paragraphs → lines, broken exactly where the design
+ * breaks them. From `xl` up each line is its own row; below that the lines
+ * run together and wrap naturally.
+ */
+const COPY = [
+  [
+    [
+      "I’m an independent designer and art director with a decade of experience",
+      "across identity, visual systems and brand storytelling. I’m particularly",
+      "drawn to things that don’t quite exist yet — an abstract thought, a",
+      "complicated brief, or a brand finding its feet.",
+    ],
+    [
+      "My work sits somewhere between structure and instinct. I like things to be",
+      "considered, intentional and built to last — at least until they stop making",
+      "sense or need a little makeover.",
+    ],
+    [
+      "I come from the belief that nothing lasts forever *(a philosophy honours",
+      "degree will do that to you).* Design and language evolve, but purpose,",
+      "values and intent give a brand something steady to stand on.",
+    ],
+  ],
+  [
+    [
+      "I almost always begin with structure, but leave plenty of room for fluidity.",
+      "One establishes what a brand needs to be; the other explores what it could",
+      "become.",
+    ],
+    [
+      "Over the years, I’ve worked across luxury, hospitality, FMCG, culture,",
+      "technology and the arts, alongside founders, creative teams and",
+      "organisations of varying scales.",
+    ],
+    [
+      "Outside of work, I’m particularly fond of wholesome soups and boxing.",
+      "I’d like to think both find their way into my work — something with",
+      "substance, something with warmth, and occasionally, something with a",
+      "little **pow!**",
+    ],
+  ],
+];
+
+/** Lines the design ends early on purpose, kept as breaks from `md` up. */
+const HARD_BREAKS = new Set([
+  "Outside of work, I’m particularly fond of wholesome soups and boxing.",
+]);
 
 /**
  * Star placements over the portrait, as percentages of the 2800×1104 frame.
@@ -76,50 +126,35 @@ export default function AboutIntro() {
           type on 1.7 leading, one blank line between paragraphs, and a ~61px
           gutter (5.4%) between two equal columns. From `xl` up the type is
           sized in container units (14.6 / 1137 = 1.284cqw) so it scales with
-          the content width and every line breaks where the design breaks it.
+          the content width, and the design's line breaks are set explicitly
+          (with `nowrap`, so sub-pixel rounding can't push a word down).
         */}
-        <div className="body-copy mt-8 grid gap-y-[1lh] text-[0.95rem] text-pretty sm:text-[1rem] md:grid-cols-2 md:gap-x-[5.4%] md:text-[0.9125rem] md:leading-[1.7] md:text-wrap lg:mt-10 xl:text-[1.284cqw] [&_p+p]:mt-[1lh]">
-          <div>
-            <p>
-              I’m an independent designer and art director with a decade of
-              experience across identity, visual systems and brand
-              storytelling. I’m particularly drawn to things that don’t quite
-              exist yet — an abstract thought, a complicated brief, or a brand
-              finding its feet.
-            </p>
-            <p>
-              My work sits somewhere between structure and instinct. I like
-              things to be considered, intentional and built to last — at least
-              until they stop making sense or need a little makeover.
-            </p>
-            <p>
-              I come from the belief that nothing lasts forever *(a philosophy
-              honours degree will do that to you).* Design and language evolve,
-              but purpose, values and intent give a brand something steady to
-              stand on.
-            </p>
-          </div>
-
-          <div>
-            <p>
-              I almost always begin with structure, but leave plenty of room for
-              fluidity. One establishes what a brand needs to be; the other
-              explores what it could become.
-            </p>
-            <p>
-              Over the years, I’ve worked across luxury, hospitality, FMCG,
-              culture, technology and the arts, alongside founders, creative
-              teams and organisations of varying scales.
-            </p>
-            <p>
-              Outside of work, I’m particularly fond of wholesome soups and
-              boxing.{" "}
-              <br className="max-md:hidden" />
-              I’d like to think both find their way into my work —
-              something with substance, something with warmth, and
-              occasionally, something with a little **pow!**
-            </p>
-          </div>
+        <div className="body-copy mt-8 grid gap-y-[1lh] text-[0.95rem] text-pretty sm:text-[1rem] md:grid-cols-2 md:gap-x-[5.4%] md:text-[0.9125rem] md:leading-[1.7] md:text-wrap lg:mt-10 xl:text-[1.284cqw] xl:whitespace-nowrap [&_p+p]:mt-[1lh]">
+          {COPY.map((column, c) => (
+            <div key={c}>
+              {column.map((lines, p) => (
+                <p key={p}>
+                  {lines.map((line, l) => (
+                    <Fragment key={l}>
+                      {l > 0 && (
+                        <>
+                          {" "}
+                          <br
+                            className={
+                              HARD_BREAKS.has(lines[l - 1])
+                                ? "max-md:hidden"
+                                : "hidden xl:inline"
+                            }
+                          />
+                        </>
+                      )}
+                      {line}
+                    </Fragment>
+                  ))}
+                </p>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>
