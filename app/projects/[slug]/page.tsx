@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import NextProject from "@/components/project/NextProject";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { getProject, PROJECTS } from "@/lib/projects";
-import { AUTHOR_NAME, pageMetadata } from "@/lib/site";
+import { AUTHOR_NAME, pageMetadata, projectShareImage } from "@/lib/site";
 
 /**
  * Fallback for projects that don't have a hand-coded page yet. To build one,
@@ -47,6 +47,7 @@ export async function generateMetadata({
     description,
     path: `/projects/${project.slug}`,
     type: "article",
+    image: projectShareImage(project),
   });
 }
 

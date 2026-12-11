@@ -9,7 +9,7 @@ import ProjectIntro from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import SilkBackground from "@/components/project/regalium/SilkBackground";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("regalium");
 
@@ -19,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
     "Regalium — leather bags film and brand work, designed by Riti Wig.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 export default function RegaliumPage() {

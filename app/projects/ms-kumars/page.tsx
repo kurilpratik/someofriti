@@ -8,7 +8,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("ms-kumars");
 
@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
     "Branding, identity and packaging for Ms. Kumar’s Farm Shop — a farm-to-table brand rooted in tradition, craft and conscious sourcing.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 const DIR = "/images/projects/Kumars";

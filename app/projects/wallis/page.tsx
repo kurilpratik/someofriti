@@ -8,7 +8,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("wallis");
 
@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
     "A rebrand for Wallis that reframes the agency as a strategic, consulting-level partner — logo, colour palette, symbols and the thinking behind them.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 export default function WallisPage() {

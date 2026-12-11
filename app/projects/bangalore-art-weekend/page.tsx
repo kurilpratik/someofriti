@@ -6,7 +6,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 /**
  * A hand-coded project page. Copy this folder to start another one:
@@ -23,6 +23,7 @@ export const metadata: Metadata = pageMetadata({
     "Festival identity for Bangalore Art Weekend and its Delhi edition — panels, posters, menus, social media and printed collateral, designed by Riti Wig at CORE Experience.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 export default function BangaloreArtWeekendPage() {

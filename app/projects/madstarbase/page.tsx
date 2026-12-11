@@ -7,7 +7,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro, { ColumnBreak } from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("madstarbase");
 
@@ -17,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
     "Album branding for DJ duo MadStarBase — a cover design that grew into a full visual system for Mollywood 1.0 and 2.0, nostalgic yet irreverent.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 const DIR = "/images/projects/madstar";

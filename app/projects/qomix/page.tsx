@@ -8,7 +8,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro, { ColumnBreak } from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("qomix");
 
@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
     "Editorial design, an illustration system and social campaigns for Qomix — science and ideas told as comics, knowledge beyond curriculum.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 const DIR = "/images/projects/qomix";

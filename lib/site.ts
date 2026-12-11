@@ -32,15 +32,34 @@ export const SITE_DESCRIPTION =
 
 /** The image social platforms show when a link to the site is shared. */
 export const SHARE_IMAGE = {
-  url: "/images/about.jpg",
-  width: 1561,
-  height: 692,
+  url: "/images/share/site.jpg",
+  width: 1200,
+  height: 630,
   alt: `${AUTHOR_NAME} — senior graphic designer and illustrator based in ${LOCATION}`,
 } as const;
 
 /**
+ * A project's own share image. Every project in lib/projects.ts needs a
+ * 1200x630 file at public/images/share/<slug>.jpg.
+ */
+export function projectShareImage({
+  slug,
+  title,
+}: {
+  slug: string;
+  title: string;
+}) {
+  return {
+    url: `/images/share/${slug}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: `${title} — design work by ${AUTHOR_NAME}`,
+  };
+}
+
+/**
  * Per-page metadata: title, description, canonical URL and matching
- * Open Graph / Twitter cards, all sharing the site's share image.
+ * Open Graph / Twitter cards. Uses the site's share image unless given `image`.
  *
  * `path` is the route, e.g. "/about" or "/projects/nature-morte".
  */
@@ -49,11 +68,13 @@ export function pageMetadata({
   description,
   path,
   type = "website",
+  image = SHARE_IMAGE,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const fullTitle = `${title} | ${SITE_NAME}`;
 
@@ -68,13 +89,13 @@ export function pageMetadata({
       locale: "en_IN",
       title: fullTitle,
       description,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [SHARE_IMAGE.url],
+      images: [image.url],
     },
   };
 }

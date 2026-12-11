@@ -6,7 +6,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("bira-netflix");
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
     "Illustration and campaign work for the Bira x Netflix StreamFest collaboration, plus retainer design across Bira's brand releases and its first Bangalore brewery.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 export default function BiraNetflixPage() {

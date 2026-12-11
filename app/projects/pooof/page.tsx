@@ -8,7 +8,7 @@ import NextProject from "@/components/project/NextProject";
 import ProjectIntro from "@/components/project/ProjectIntro";
 import ProjectSubHero from "@/components/project/ProjectSubHero";
 import { requireProject } from "@/lib/projects";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, projectShareImage } from "@/lib/site";
 
 const project = requireProject("pooof");
 
@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
     "Identity and packaging for POOOF! — a loud, mischievous kettle chips brand with a hand-illustrated world for every flavour.",
   path: `/projects/${project.slug}`,
   type: "article",
+  image: projectShareImage(project),
 });
 
 const DIR = "/images/projects/pooof";
