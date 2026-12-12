@@ -1,5 +1,6 @@
 "use server";
 
+import { emailEnquiry, markEmailed, saveEnquiry } from "@/lib/enquiries";
 import {
   HIRE_FIELDS,
   validateHireFields,
@@ -9,13 +10,11 @@ import {
 
 /**
  * Receives the /hire form. Validation runs again here (the browser's copy can
- * be skipped), then the enquiry goes to wherever `CONTACT_WEBHOOK_URL` points.
+ * be skipped), then the enquiry is saved to Neon and emailed through Resend.
  *
- * Delivery: set `CONTACT_WEBHOOK_URL` in `.env.local` (and on the host) to any
- * endpoint that accepts a JSON POST — a form inbox, a Slack/Discord webhook,
- * a Zapier/Make hook or your own email route. Without it, development logs the
- * enquiry to the terminal and reports success; production reports an error so
- * nothing is silently lost, and the form offers the email address instead.
+ * Needs `DATABASE_URL` and `RESEND_API_KEY`. The two are independent: as long
+ * as one of them works the enquiry isn't lost, so the visitor sees success and
+ * the other failure is only logged.
  */
 export async function sendEnquiry(
   _prev: HireState,
@@ -46,47 +45,30 @@ export async function sendEnquiry(
     };
   }
 
-  const webhook = process.env.CONTACT_WEBHOOK_URL;
+  const id = crypto.randomUUID();
+  const [saved, emailed] = await Promise.allSettled([
+    saveEnquiry(id, fields),
+    emailEnquiry(id, fields),
+  ]);
 
-  if (!webhook) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info(
-        "[hire] CONTACT_WEBHOOK_URL is not set; enquiry not delivered:",
-        fields,
-      );
-      return { status: "success", name: fields.name };
-    }
-
-    console.error("[hire] CONTACT_WEBHOOK_URL is not set; enquiry dropped.");
-    return {
-      status: "error",
-      message: "The form isn’t connected yet, so this didn’t send.",
-    };
+  if (saved.status === "rejected") {
+    console.error(`[hire] Saving enquiry ${id} failed:`, saved.reason);
+  }
+  if (emailed.status === "rejected") {
+    console.error(`[hire] Emailing enquiry ${id} failed:`, emailed.reason);
   }
 
-  try {
-    const response = await fetch(webhook, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        ...fields,
-        // A ready-made line for webhooks that only show `text` (Slack, Discord).
-        text: `New enquiry from ${fields.name} <${fields.email}>: ${fields.need}`,
-        submittedAt: new Date().toISOString(),
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-
-    if (!response.ok) throw new Error(`Webhook responded ${response.status}`);
-  } catch (error) {
-    console.error("[hire] Delivery failed:", error);
+  if (saved.status === "rejected" && emailed.status === "rejected") {
     return {
       status: "error",
       message: "Something went wrong on the way, so this didn’t send.",
     };
+  }
+
+  if (saved.status === "fulfilled" && emailed.status === "fulfilled") {
+    await markEmailed(id).catch((error) =>
+      console.error(`[hire] Marking enquiry ${id} as emailed failed:`, error),
+    );
   }
 
   return { status: "success", name: fields.name };
