@@ -249,10 +249,13 @@ export default function HireForm() {
       const offset = end.offsetLeft;
       const fontSize = parseFloat(getComputedStyle(sentence).fontSize);
 
-      // Leave at least ~8em for the note before it's worth starting there.
-      setNoteIndent(
-        sentence.clientWidth - offset > fontSize * 8 ? offset : null,
-      );
+      const hint = noteHintRef.current;
+
+      // Start the note beside "One more thing:" only if its whole hint fits
+      // there (after the 0.3em gap). Otherwise, as on a phone, it takes a line
+      // of its own rather than breaking awkwardly under the sentence.
+      const room = sentence.clientWidth - offset - fontSize * 0.3;
+      setNoteIndent(hint && room >= hint.offsetWidth ? offset : null);
 
       const note = noteRef.current;
 
@@ -261,7 +264,6 @@ export default function HireForm() {
         setNoteWrapped(note.clientHeight > lineHeight * 1.5);
       }
 
-      const hint = noteHintRef.current;
       const answer = noteValueRef.current;
 
       if (hint && answer)
@@ -282,7 +284,8 @@ export default function HireForm() {
       observer.disconnect();
       document.fonts.removeEventListener("loadingdone", measure);
     };
-  }, [values, state.status]);
+    // noteIndent: moving the note changes whether it wraps, so measure again.
+  }, [values, state.status, noteIndent]);
 
   useEffect(() => {
     if (state.status === "success") successRef.current?.focus();
