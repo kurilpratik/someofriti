@@ -36,13 +36,59 @@ const fieldId = (field: HireField) => `hire-${field}`;
 const errorId = (field: HireField) => `hire-${field}-error`;
 
 /*
-  The underline is an inset shadow rather than a border, so thickening it on
-  focus or error never nudges the text around it. Ivy Ora Display is already
-  slanted, so answers stay in the same face (no faux italic) and the underline
-  alone marks them out.
+  Hints read as grey sans print on a form, set apart from the red answers.
+  The blanks draw theirs as an overlay (see Blank) so they can sit clear of
+  the line; the note uses its real placeholder, styled the same, with a line height
+  ~0.3em (of the sentence) shorter than the note's so it rides ~0.15em higher.
 */
-const blankClass =
-  "font-ivy-ora min-w-0 appearance-none rounded-none bg-transparent p-0 font-light text-brand-ivory shadow-[inset_0_-1px_0_rgb(245_241_234/0.4)] transition-shadow duration-200 outline-none placeholder:text-[#f5f1ea]/40 hover:shadow-[inset_0_-1px_0_rgb(245_241_234/0.8)] focus:shadow-[inset_0_-2px_0_var(--brand-red)] aria-invalid:shadow-[inset_0_-2px_0_var(--brand-red)] motion-reduce:transition-none";
+const HINT_SIZE = "0.75em";
+const hintClass = "font-degular font-light tracking-normal text-[#f5f1ea]/45";
+const placeholderClass = `placeholder:font-degular placeholder:text-[0.75em] placeholder:font-light placeholder:tracking-normal placeholder:text-[#f5f1ea]/45`;
+
+/*
+  The rule colour and thickness, shared by the blanks and the note. Answers are
+  set in ivory, like the rest of the letter.
+*/
+const lineClass =
+  "bg-transparent bg-no-repeat [--line-w:1px] [--line:rgb(245_241_234/0.85)] hover:[--line:rgb(245_241_234)] focus:[--line-w:2px] focus:[--line:var(--brand-red)] aria-invalid:[--line-w:2px] aria-invalid:[--line:var(--brand-red)]";
+
+/*
+  The underline is a background rather than a border, so thickening it on
+  focus or error never nudges the text, and it can sit just under the
+  baseline, where a handwritten line would be, instead of at the bottom of
+  the input's box (below the descenders). These are distances up from the
+  bottom of each box to the rule, measured for Ivy Ora so the rule lands
+  ~0.08em under the baseline: a blank's box (leading-[1.25]) ends 0.22em under
+  its baseline, the note's (leading-[2em]) 0.6em under its last line's.
+*/
+const BLANK_BOTTOM_TO_LINE = "0.14em";
+// Space between the line and the bottom of a blank's hint (its box, which
+// runs a little past the hint's baseline).
+const HINT_GAP = "0.1em";
+// How far in from the start of the line the hint (and then the answer)
+// begins, so the line visibly starts first.
+const HINT_INSET = "0.4em";
+const NOTE_BOTTOM_TO_LINE = "0.52em";
+
+const NOTE_HINT = "tell me a little more about the project, if you like.";
+
+/*
+  When the browser fills a blank from saved details it paints its own
+  highlight (Chrome: a light-blue fill, dark text and no background image).
+  The long background-color transition keeps that fill from ever showing, the
+  text-fill colour keeps the answer ivory, and the blank's rule is its own
+  element (see Blank) so it survives the browser dropping background images.
+*/
+const autofillClass =
+  "autofill:[-webkit-text-fill-color:var(--color-brand-ivory)] autofill:[transition:background-color_99999s_ease-in-out_0s]";
+
+const blankClass = `peer font-ivy-ora relative z-10 min-w-0 appearance-none rounded-none bg-transparent p-0 leading-[1.25] font-light text-brand-ivory caret-brand-red outline-none ${autofillClass}`;
+
+// The blank's rule, styled from the input beside it (peer-*). Required
+// blanks get a 2px rule (optional ones 1px) so they stand out quietly; on
+// focus or error every rule is 2px and red.
+const blankLineClass =
+  "pointer-events-none absolute inset-x-0 z-0 h-(--line-w) bg-(--line) [--line-w:1px] peer-required:[--line-w:2px] [--line:rgb(245_241_234/0.85)] peer-hover:[--line:rgb(245_241_234)] peer-focus:[--line-w:2px] peer-focus:[--line:var(--brand-red)] peer-aria-invalid:[--line-w:2px] peer-aria-invalid:[--line:var(--brand-red)]";
 
 /*
   The note draws its underline as a background rather than blankClass's inset
@@ -50,8 +96,7 @@ const blankClass =
   does (after "One more thing:") instead of at the left edge. Same colours and
   thicknesses as the other blanks, via --line and --line-w.
 */
-const noteClass =
-  "font-ivy-ora min-w-0 appearance-none rounded-none bg-transparent bg-no-repeat bg-right-bottom p-0 font-light text-brand-ivory [--line-w:1px] [--line:rgb(245_241_234/0.4)] hover:[--line:rgb(245_241_234/0.8)] focus:[--line-w:2px] focus:[--line:var(--brand-red)] aria-invalid:[--line-w:2px] aria-invalid:[--line:var(--brand-red)] outline-none placeholder:text-[#f5f1ea]/40";
+const noteClass = `font-ivy-ora min-w-0 appearance-none rounded-none p-0 font-light text-brand-ivory caret-brand-red outline-none ${lineClass}`;
 
 type BlankProps = {
   field: HireField;
@@ -65,10 +110,16 @@ type BlankProps = {
 >;
 
 /**
- * One blank in the sentence. An invisible copy of the text sits in the same
- * grid cell as the input and sets its width, so the blank grows as you type
- * (or fits its placeholder while empty). `max-w-full` stops a long answer
- * pushing past the edge on a phone; past that point the input scrolls.
+ * One blank in the sentence. Two invisible, zero-height copies share the
+ * input's grid cell and set its width: one of the hint (at the hint's size)
+ * and one of the answer. The blank is as long as its hint plus an inset each
+ * side, and only grows once an answer outruns that. The hint is an overlay
+ * rather than the input's placeholder, which the browser pins to the text's
+ * baseline: as an overlay it can sit a little above the line.
+ * `max-w-full` stops a long answer pushing past the edge on a phone; past
+ * that point the input scrolls. The input comes first in the cell so the grid
+ * takes its baseline from the input's text, which lines it up with the
+ * sentence.
  */
 function Blank({
   field,
@@ -80,16 +131,10 @@ function Blank({
   ...rest
 }: BlankProps) {
   return (
-    <span className="inline-grid max-w-full grid-cols-[minmax(0,auto)] align-baseline">
+    <span className="relative inline-grid max-w-full grid-cols-[minmax(0,auto)] align-baseline">
       <label htmlFor={fieldId(field)} className="sr-only">
         {label}
       </label>
-      <span
-        aria-hidden="true"
-        className="invisible col-start-1 row-start-1 overflow-hidden pr-[0.12em] font-light whitespace-pre"
-      >
-        {value || placeholder}
-      </span>
       <input
         id={fieldId(field)}
         name={field}
@@ -97,15 +142,56 @@ function Blank({
         // Without this the input brings its default ~20-character width to the
         // grid cell, and every blank would be at least that wide.
         size={1}
-        placeholder={placeholder}
         onChange={(event: ChangeEvent<HTMLInputElement>) =>
           onChange(field, event.target.value)
         }
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId(field) : undefined}
         className={`${blankClass} col-start-1 row-start-1 w-full`}
+        style={{ paddingLeft: HINT_INSET }}
         {...rest}
       />
+      <span
+        aria-hidden="true"
+        className={blankLineClass}
+        style={{ bottom: BLANK_BOTTOM_TO_LINE }}
+      />
+      {/* The inset is in the sentence's em; the hint copy is set at the
+          hint's size, so it's scaled back up to add the same width. */}
+      <span
+        aria-hidden="true"
+        className={`${hintClass} invisible col-start-1 row-start-1 h-0 overflow-hidden whitespace-pre`}
+        style={{
+          fontSize: HINT_SIZE,
+          paddingInline: `calc(${HINT_INSET} / 0.75)`,
+        }}
+      >
+        {placeholder}
+      </span>
+      <span
+        aria-hidden="true"
+        className="invisible col-start-1 row-start-1 h-0 overflow-hidden font-light whitespace-pre"
+        style={{ paddingLeft: HINT_INSET, paddingRight: "0.12em" }}
+      >
+        {value}
+      </span>
+      {!value && placeholder && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute z-20"
+          style={{
+            left: HINT_INSET,
+            bottom: `calc(${BLANK_BOTTOM_TO_LINE} + ${HINT_GAP})`,
+          }}
+        >
+          <span
+            className={`${hintClass} block leading-none whitespace-pre`}
+            style={{ fontSize: HINT_SIZE }}
+          >
+            {placeholder}
+          </span>
+        </span>
+      )}
     </span>
   );
 }
@@ -129,6 +215,12 @@ export default function HireForm() {
   const noteRef = useRef<HTMLTextAreaElement>(null);
   // Whether the note (or its placeholder) has wrapped past its first line.
   const [noteWrapped, setNoteWrapped] = useState(false);
+  // How long the note's rule is while it's one line: its hint's width, or the
+  // answer's once that's longer, matching the blanks. Measured from the two
+  // hidden copies below, since a textarea has no intrinsic text width.
+  const [noteLine, setNoteLine] = useState<number | null>(null);
+  const noteHintRef = useRef<HTMLSpanElement>(null);
+  const noteValueRef = useRef<HTMLSpanElement>(null);
 
   // Wrapping the action lets the server's field errors land in the same
   // `errors` state the browser checks fill, so both show the same way.
@@ -168,6 +260,12 @@ export default function HireForm() {
         const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
         setNoteWrapped(note.clientHeight > lineHeight * 1.5);
       }
+
+      const hint = noteHintRef.current;
+      const answer = noteValueRef.current;
+
+      if (hint && answer)
+        setNoteLine(Math.max(hint.offsetWidth, answer.offsetWidth));
     };
 
     measure();
@@ -232,7 +330,7 @@ export default function HireForm() {
       >
         <p className="font-ivy-ora text-[clamp(1.15rem,1.9vw,1.75rem)] leading-[1.35] font-light">
           Thank you{state.name ? `, ${state.name}` : ""}. It’s on its way to me,
-          and I’ll reply within a few days.
+          and I’ll reply shortly.
         </p>
         <button
           type="button"
@@ -266,9 +364,11 @@ export default function HireForm() {
       */}
       <p
         ref={sentenceRef}
-        className="font-ivy-ora pointer-events-none relative text-[clamp(1.15rem,1.9vw,1.75rem)] leading-[1.6] font-light text-pretty [&_input]:pointer-events-auto"
+        className="font-ivy-ora pointer-events-none relative text-[clamp(1.15rem,1.9vw,1.75rem)] leading-[2] font-light text-pretty italic [&_input]:pointer-events-auto"
       >
-        Hi Riti, my name is{" "}
+        Hi Riti,
+        <br />
+        My name is{" "}
         <Blank
           {...blank}
           field="name"
@@ -279,7 +379,34 @@ export default function HireForm() {
           value={values.name}
           error={errors.name}
         />{" "}
-        and I work at{" "}
+        and you can reach me at{" "}
+        <Blank
+          {...blank}
+          field="email"
+          label="Your email address (required)"
+          placeholder="your email address"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+          value={values.email}
+          error={errors.email}
+        />
+        .
+        <br />
+        I’m looking for help with{" "}
+        <Blank
+          {...blank}
+          field="need"
+          label="What you need help with (required)"
+          placeholder="a brand identity, a campaign…"
+          required
+          value={values.need}
+          error={errors.need}
+        />{" "}
+        for{" "}
         <Blank
           {...blank}
           field="company"
@@ -289,17 +416,9 @@ export default function HireForm() {
           value={values.company}
           error={errors.company}
         />
-        . I’m looking for help with{" "}
-        <Blank
-          {...blank}
-          field="need"
-          label="What you need help with (required)"
-          placeholder="a brand identity, a campaign…"
-          required
-          value={values.need}
-          error={errors.need}
-        />
-        , ideally by{" "}
+        .
+        <br />
+        Ideally by{" "}
         <Blank
           {...blank}
           field="timeline"
@@ -317,22 +436,9 @@ export default function HireForm() {
           value={values.budget}
           error={errors.budget}
         />
-        . You can reach me at{" "}
-        <Blank
-          {...blank}
-          field="email"
-          label="Your email address (required)"
-          placeholder="your email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          required
-          value={values.email}
-          error={errors.email}
-        />
-        . One more thing:
+        .
+        <br />
+        One more thing:
         <span ref={sentenceEndRef} aria-hidden="true" />
       </p>
 
@@ -350,22 +456,50 @@ export default function HireForm() {
         rows={2}
         style={{
           backgroundImage: "linear-gradient(var(--line), var(--line))",
-          // One line: the rule runs from the note's first word to the edge.
-          // Wrapped: it runs the full width under the last line.
+          // One line: the rule starts where the note does and is as long as
+          // its hint (or answer). Wrapped: it runs the full width under the
+          // last line.
           backgroundSize:
-            noteIndent === null || noteWrapped
+            noteWrapped || noteLine === null
               ? "100% var(--line-w)"
-              : `calc(100% - ${noteIndent}px - 0.3em) var(--line-w)`,
-          ...(noteIndent !== null && {
-            marginTop: "-1lh",
-            textIndent: `calc(${noteIndent}px + 0.3em)`,
-          }),
+              : `${noteLine}px var(--line-w)`,
+          backgroundPosition: `${noteIndent === null || noteWrapped ? "0px" : `calc(${noteIndent}px + 0.3em)`} calc(100% - ${NOTE_BOTTOM_TO_LINE})`,
+          ...(noteIndent === null
+            ? { textIndent: HINT_INSET }
+            : {
+                marginTop: "-1lh",
+                textIndent: `calc(${noteIndent}px + 0.3em + ${HINT_INSET})`,
+              }),
         }}
         value={values.message}
         onChange={(event) => update("message", event.target.value)}
-        placeholder="tell me a little more about the project, if you like."
-        className={`${noteClass} mt-2 block [field-sizing:content] w-full resize-none text-[clamp(1.15rem,1.9vw,1.75rem)] leading-[1.6]`}
+        placeholder={NOTE_HINT}
+        className={`${noteClass} ${placeholderClass} placeholder:leading-[2.27em] mt-2 block italic [field-sizing:content] w-full resize-none text-[clamp(1.15rem,1.9vw,1.75rem)] leading-[2em]`}
       />
+      {/* Hidden copies of the note's hint and answer, set like them, for
+          measuring how long its rule should be. */}
+      <span
+        aria-hidden="true"
+        className="font-ivy-ora pointer-events-none invisible absolute h-0 w-0 overflow-hidden text-[clamp(1.15rem,1.9vw,1.75rem)] font-light italic"
+      >
+        <span
+          ref={noteHintRef}
+          className={`${hintClass} inline-block whitespace-pre`}
+          style={{
+            fontSize: HINT_SIZE,
+            paddingInline: `calc(${HINT_INSET} / 0.75)`,
+          }}
+        >
+          {NOTE_HINT}
+        </span>
+        <span
+          ref={noteValueRef}
+          className="inline-block whitespace-pre"
+          style={{ paddingLeft: HINT_INSET, paddingRight: "0.12em" }}
+        >
+          {values.message}
+        </span>
+      </span>
 
       {/* Bots fill in every field they find; people never see this one. */}
       <div
@@ -447,7 +581,7 @@ export default function HireForm() {
             className={`text-brand-red pointer-events-none absolute inset-0 size-full overflow-visible transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 ${pending ? "animate-pulse opacity-100" : "opacity-40"}`}
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="2.5"
           >
             <ellipse cx="120" cy="36" rx="117" ry="35" />
             <path d="M62 69c35 1 71 3 112 8" strokeLinecap="round" />
@@ -459,14 +593,14 @@ export default function HireForm() {
 
         <p
           id="hire-required-note"
-          className="body-copy text-[0.85rem] text-[#f5f1ea]/60"
+          className="body-copy text-[0.95rem] font-light text-[#f5f1ea]/85"
         >
           Only your name, what you need and an email are required.
           <br />
           Prefer email?{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="border-b border-[#f5f1ea]/30 text-[#f5f1ea]/80 transition-colors hover:text-[#f5f1ea] focus-visible:text-[#f5f1ea]"
+            className="border-b border-[#f5f1ea]/50 text-[#f5f1ea] transition-colors hover:text-[#f5f1ea] focus-visible:text-[#f5f1ea]"
           >
             {CONTACT_EMAIL}
           </a>

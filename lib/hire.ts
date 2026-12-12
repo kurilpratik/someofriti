@@ -4,11 +4,11 @@
  */
 export const HIRE_FIELDS = [
   "name",
-  "company",
+  "email",
   "need",
+  "company",
   "timeline",
   "budget",
-  "email",
   "message",
 ] as const;
 

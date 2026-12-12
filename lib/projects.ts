@@ -191,7 +191,7 @@ export const PROJECTS: ProjectSummary[] = [
     src: "/images/projects/madstar/madstar-hero.jpg",
     client: "MadStarBase",
     year: "2024-25",
-    workTypes: ["Branding", "Identity", "print"],
+    workTypes: ["Album Identity", "Illustration System"],
     cover: {
       type: "image",
       src: "/images/projects/madstar/madstar-hero.jpg",
