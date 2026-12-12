@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 
 import {
   AUTHOR_NAME,
@@ -93,20 +92,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/* Adobe Fonts kit: Degular ("degular-variable", 200-800) and Ivy Ora ("ivyora-display", 100-700, upright + italic).
-            A plain <link rel="stylesheet"> held back the first paint by
-            ~1.5 s on mobile (two chained requests to Adobe). The script adds
-            the stylesheet instead, which doesn't block: the page paints in
-            the fallback fonts (Arial, Georgia) and swaps when the kit lands.
-            The preload starts the download as early as before. */}
+            Kept as a blocking stylesheet on purpose: loading it without
+            blocking was ~1.5 s faster on mobile, but the text visibly jumped
+            from the fallback fonts to the kit, and the design relies on the
+            real fonts from the first paint. Both Adobe hosts are preconnected
+            to shorten the wait. */}
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
         <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
-        <link rel="preload" href={FONT_KIT} as="style" />
-        <Script id="font-kit" strategy="beforeInteractive">
-          {`(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_KIT)};document.head.appendChild(l)})()`}
-        </Script>
-        <noscript>
-          <link rel="stylesheet" href={FONT_KIT} />
-        </noscript>
+        <link rel="stylesheet" href={FONT_KIT} />
       </head>
       <body className="flex min-h-full flex-col bg-slate-100 text-slate-900">
         {children}
