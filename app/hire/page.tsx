@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Hire",
   description:
-    "Work with Riti Wig, a senior designer in New Delhi — brand identity, visual systems, illustration and art direction. Tell her about your project.",
+    "Work with Riti Wig, a senior designer in New Delhi taking projects worldwide — brand identity, visual systems, illustration and art direction. Tell her about your project.",
   path: "/hire",
 });
 

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Who is this?",
   description:
-    "Riti Wig is a senior designer in New Delhi working across identity, systems, and brand storytelling — a practice spanning luxury, hospitality, FMCG, culture, technology, and the arts.",
+    "Riti Wig is a senior designer in New Delhi, working with clients worldwide across identity, systems, and brand storytelling — a practice spanning luxury, hospitality, FMCG, culture, technology, and the arts.",
   path: "/about",
 });
 

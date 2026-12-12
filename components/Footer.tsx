@@ -9,6 +9,7 @@ import {
   CONTACT_EMAIL,
   LOCATION,
   SOCIALS,
+  WORKS_REMOTELY,
 } from "@/lib/site";
 
 const pageLinks = [
@@ -56,7 +57,7 @@ export default function Footer() {
               {AUTHOR_NAME}
             </p>
             <p className="body-copy mt-3 max-w-[18rem] text-[0.95rem] text-[#f5f1ea]/60">
-              {AUTHOR_ROLE}, based in {LOCATION}.
+              {AUTHOR_ROLE}, based in {LOCATION}, {WORKS_REMOTELY}.
             </p>
             {/* On hover the underline gives way to the same hand-drawn red
                 ring as the Hero buttons (on touch screens, while it is

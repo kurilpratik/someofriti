@@ -1,7 +1,9 @@
 import Image from "next/image";
 
+import JsonLd from "@/components/JsonLd";
 import CoverScrollAway from "@/components/motion/CoverScrollAway";
 import CoverVideo from "@/components/project/CoverVideo";
+import { projectJsonLd } from "@/lib/jsonld";
 import type { ProjectCoverMobile, ProjectSummary } from "@/lib/projects";
 
 /** Reads the framing variables set on the cover box below. */
@@ -61,6 +63,9 @@ export default function ProjectSubHero({
   return (
     <section className="text-brand-ivory bg-black">
       <div className="page-container pt-12 pb-10 sm:pt-20 sm:pb-14 lg:pt-24">
+        {/* Every project page renders this, so its structured data lives here too. */}
+        <JsonLd data={projectJsonLd(project)} />
+
         {/* The visible details carry no page title, so give screen readers one. */}
         <h1 className="sr-only">{title}</h1>
 

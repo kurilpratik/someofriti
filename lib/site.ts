@@ -25,10 +25,49 @@ export const SOCIALS = [
   },
 ] as const;
 
-export const SITE_TITLE = `${SITE_NAME} - ${AUTHOR_NAME}, Senior Graphic Designer in New Delhi`;
+/** How the footer and metadata say she works beyond Delhi. */
+export const WORKS_REMOTELY = "working with clients worldwide";
+
+export const SITE_TITLE = `${SITE_NAME} - ${AUTHOR_NAME}, Senior Graphic Designer in New Delhi & Remote`;
 
 export const SITE_DESCRIPTION =
-  "Riti Wig is a senior graphic designer and illustrator in New Delhi — brand identity, campaigns, print and exhibition design for culture, luxury and lifestyle brands.";
+  "Riti Wig is a senior graphic designer and illustrator in New Delhi, working with clients worldwide — brand identity, campaigns, print and exhibition design for culture and luxury brands.";
+
+/**
+ * What she can be hired for, as structured data (lib/jsonld.ts). Keep in step
+ * with the list on /about (components/about/Services.tsx).
+ */
+export const SERVICES_OFFERED = [
+  {
+    name: "Brand identity design",
+    description:
+      "Identities built from what a brand stands for: logos, visual systems, print and stationery.",
+  },
+  {
+    name: "Illustration",
+    description:
+      "Illustration systems for campaigns, editorial, packaging and albums.",
+  },
+  {
+    name: "Visualisation and art direction",
+    description:
+      "Giving form to ideas and narratives: campaigns, exhibitions and festival collateral.",
+  },
+  {
+    name: "Packaging design",
+    description: "Packaging and labels for food, drink and lifestyle brands.",
+  },
+  {
+    name: "Exhibition and print design",
+    description:
+      "Exhibition graphics, catalogues, coffee table books and printed matter.",
+  },
+  {
+    name: "Website design",
+    description:
+      "Extending a brand's personality into websites that are clear to navigate.",
+  },
+] as const;
 
 /** The image social platforms show when a link to the site is shared. */
 export const SHARE_IMAGE = {
