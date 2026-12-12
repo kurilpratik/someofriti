@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 
 import {
   AUTHOR_NAME,
@@ -12,6 +13,8 @@ import {
 import MediaCursor from "@/components/MediaCursor";
 
 import "./globals.css";
+
+const FONT_KIT = "https://use.typekit.net/exs8xre.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -89,9 +92,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full antialiased"
     >
       <head>
-        {/* Adobe Fonts kit: Degular ("degular-variable", 200-800) and Ivy Ora ("ivyora-display", 100-700, upright + italic). */}
+        {/* Adobe Fonts kit: Degular ("degular-variable", 200-800) and Ivy Ora ("ivyora-display", 100-700, upright + italic).
+            A plain <link rel="stylesheet"> held back the first paint by
+            ~1.5 s on mobile (two chained requests to Adobe). The script adds
+            the stylesheet instead, which doesn't block: the page paints in
+            the fallback fonts (Arial, Georgia) and swaps when the kit lands.
+            The preload starts the download as early as before. */}
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
-        <link rel="stylesheet" href="https://use.typekit.net/exs8xre.css" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
+        <link rel="preload" href={FONT_KIT} as="style" />
+        <Script id="font-kit" strategy="beforeInteractive">
+          {`(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_KIT)};document.head.appendChild(l)})()`}
+        </Script>
+        <noscript>
+          <link rel="stylesheet" href={FONT_KIT} />
+        </noscript>
       </head>
       <body className="flex min-h-full flex-col bg-slate-100 text-slate-900">
         {children}

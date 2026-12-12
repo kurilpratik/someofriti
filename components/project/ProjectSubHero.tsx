@@ -31,6 +31,30 @@ function Detail({
   );
 }
 
+/**
+ * The still shown while a cover video loads. It used to be the video's
+ * `poster`, which the browser downloads at full size and only once it reaches
+ * the <video>. As an <Image> it is resized for the screen, served as
+ * WebP/AVIF and fetched first (eager, high priority), and it is the page's largest
+ * element, so it decides how fast the page counts as loaded. The video sits
+ * on top and stays transparent until its first frame is ready.
+ */
+function CoverStill({ src }: { src?: string }) {
+  if (!src) return null;
+
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      loading="eager"
+      fetchPriority="high"
+      sizes="100vw"
+      className={`object-cover ${COVER_POSITION}`}
+    />
+  );
+}
+
 /** Set lines, each kept whole: one per row, never wrapped further. */
 function Lines({ lines }: { lines: string[] }) {
   return lines.map((line) => (
@@ -144,23 +168,27 @@ export default function ProjectSubHero({
             ))}
           </div>
         ) : media.type === "video" && media.sound ? (
-          <CoverVideo
-            src={media.src}
-            poster={media.poster}
-            alt={media.alt}
-            className={COVER_POSITION}
-          />
+          <>
+            <CoverStill src={media.poster} />
+            <CoverVideo
+              src={media.src}
+              alt={media.alt}
+              className={COVER_POSITION}
+            />
+          </>
         ) : media.type === "video" ? (
-          <video
-            src={media.src}
-            poster={media.poster}
-            aria-label={media.alt}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className={`absolute inset-0 size-full object-cover ${COVER_POSITION}`}
-          />
+          <>
+            <CoverStill src={media.poster} />
+            <video
+              src={media.src}
+              aria-label={media.alt}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className={`absolute inset-0 size-full object-cover ${COVER_POSITION}`}
+            />
+          </>
         ) : (
           <Image
             src={media.src}

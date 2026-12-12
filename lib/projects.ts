@@ -127,7 +127,7 @@ export const PROJECTS: ProjectSummary[] = [
       type: "video",
       src: "/images/projects/netflix/bira+netflix.mp4",
       poster: "", // optional
-      alt: "Nature Morte — Strange Attractors exhibition poster for Bharti Kher",
+      alt: "Bira + Netflix — Stranger Things and other Netflix characters illustration",
       position: "50% 50%",
     },
   },
@@ -137,8 +137,6 @@ export const PROJECTS: ProjectSummary[] = [
     alt: "Regalium — leather bags film",
     src: "/images/glance/regalium.mp4",
     srcType: "video",
-    // TODO: client / work types / year were copied from a reference screenshot
-    // of another project — replace with the real Regalium details.
     client: "Regalium",
     year: "2024-25",
     workTypes: ["Branding", "Identity", "print"],
@@ -231,11 +229,7 @@ export const PROJECTS: ProjectSummary[] = [
     src: "/images/glance/rubiks.png",
     client: "Qomix",
     year: 2023,
-    workTypes: [
-      "Editorial Design",
-      "Illustration System",
-      "Social Campaigns",
-    ],
+    workTypes: ["Editorial Design", "Illustration System", "Social Campaigns"],
     cover: {
       type: "image",
       src: "/images/projects/qomix/qomix-hero.webp",

@@ -490,6 +490,7 @@ export default function ProjectsAtAGlance() {
                       alt=""
                       fill
                       sizes="(max-width: 1024px) 100vw, 60vw"
+                      loading="eager"
                       className="object-contain"
                     />
                   </div>
@@ -500,6 +501,7 @@ export default function ProjectsAtAGlance() {
                   alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
+                  loading="eager"
                   className="object-cover"
                   style={
                     project.position

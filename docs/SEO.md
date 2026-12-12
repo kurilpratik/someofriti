@@ -22,3 +22,12 @@ Add to this list whenever a change is made for SEO.
 - **Removed fake sitemap dates.** `lastModified` was the build time on every deploy, which Google learns to ignore.
 - **Fixed structured data escaping.** `components/JsonLd.tsx` now escapes `<` correctly.
 - **Confirmed the domain.** Canonicals, the sitemap and structured data all use `https://someofriti.com`. `www` and `http` redirect there. `NEXT_PUBLIC_SITE_URL` is deliberately left unset, so the value in `lib/site.ts` is used. If it is ever set, it must be set where the site is built (it is copied in at build time), with no trailing slash.
+- **Cover stills load first, resized.** A cover video's still used to be its `poster`, downloaded at full size (1.3 MB on Nature Morte, which took 9.8 s to finish loading its main content on mobile). It is now an `<Image>` under the video, loaded eagerly at high priority and resized for the screen (`CoverStill` in `components/project/ProjectSubHero.tsx`).
+- **Fonts don't block the first paint.** The Adobe Fonts stylesheet is added by a small script instead of a blocking `<link>`, so text paints in Arial/Georgia and swaps when the kit loads (`app/layout.tsx`). It used to hold the page back about 1.5 s on mobile.
+- **Homepage grid images load eagerly**, since they are on screen at load and Next.js flagged them as the main content (`components/ProjectsAtAGlance.tsx`).
+- **Compressed the videos** from 94 MB to 20 MB in total, with no visible quality loss (similarity to the originals 0.985–0.997 SSIM). Settings: H.264, CRF 26 (21 for Nature Morte's cover), `-preset slow`, at most 1920 px wide, at most 30 fps, `+faststart` so playback starts before the file finishes downloading, and audio removed from muted videos (kept on the SBAC cover, which plays with sound). The Wallis video went from `.mov` to `.mp4`. Originals are in git history. For new videos, use the same settings; ffmpeg ships with ShareX at `C:\Program Files\ShareX\ffmpeg.exe`:
+
+  ```
+  ffmpeg -i in.mp4 -vf "scale='min(1920,iw)':-2,fps='min(30,source_fps)'" -c:v libx264 -preset slow -crf 26 -profile:v high -pix_fmt yuv420p -movflags +faststart -an out.mp4
+  ```
+- **Set up Google Search Console** and submitted `https://someofriti.com/sitemap.xml`. The site is hosted on Vercel; DNS is on Cloudflare (DNS only, not proxied), so the DNS verification record lives in Cloudflare.

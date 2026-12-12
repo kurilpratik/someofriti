@@ -57,7 +57,7 @@ export default function WallisPage() {
 
           <Reveal>
             <video
-              src="/images/projects/wallis/wallis-video.mov"
+              src="/images/projects/wallis/wallis-video.mp4"
               aria-label="Scrolling through the Wallis brand presentation slides"
               autoPlay
               muted
