@@ -37,7 +37,7 @@ function ExtraStar() {
 }
 
 const headingClass =
-  "mb-5 text-[0.72rem] font-medium tracking-[0.2em] text-[#f5f1ea]/45 uppercase";
+  "mb-5 text-[0.72rem] font-medium tracking-[0.2em] text-[#f5f1ea]/60 uppercase";
 
 const linkClass =
   "inline-block text-[#f5f1ea]/80 transition-colors duration-200 hover:text-[#f5f1ea] focus-visible:text-[#f5f1ea] active:text-[#f5f1ea]";

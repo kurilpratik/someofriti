@@ -42,8 +42,8 @@ const errorId = (field: HireField) => `hire-${field}-error`;
   ~0.3em (of the sentence) shorter than the note's so it rides ~0.15em higher.
 */
 const HINT_SIZE = "0.75em";
-const hintClass = "font-degular font-light tracking-normal text-[#f5f1ea]/45";
-const placeholderClass = `placeholder:font-degular placeholder:text-[0.75em] placeholder:font-light placeholder:tracking-normal placeholder:text-[#f5f1ea]/45`;
+const hintClass = "font-degular font-light tracking-normal text-[#f5f1ea]/60";
+const placeholderClass = `placeholder:font-degular placeholder:text-[0.75em] placeholder:font-light placeholder:tracking-normal placeholder:text-[#f5f1ea]/60`;
 
 /*
   The rule colour and thickness, shared by the blanks and the note. Answers are

@@ -30,4 +30,5 @@ Add to this list whenever a change is made for SEO.
   ```
   ffmpeg -i in.mp4 -vf "scale='min(1920,iw)':-2,fps='min(30,source_fps)'" -c:v libx264 -preset slow -crf 26 -profile:v high -pix_fmt yuv420p -movflags +faststart -an out.mp4
   ```
+- **Raised text contrast.** Footer column headings and the Hire form's hints and placeholders went from 45% to 60% opacity ivory on black (4.0:1 to 6.6:1; the minimum is 4.5:1) (`components/Footer.tsx`, `components/hire/HireForm.tsx`). Keep faint text at 50% or more on black.
 - **Set up Google Search Console** and submitted `https://someofriti.com/sitemap.xml`. The site is hosted on Vercel; DNS is on Cloudflare (DNS only, not proxied), so the DNS verification record lives in Cloudflare.
